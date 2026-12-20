@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selin Eror — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #ededeb; --ink: #121212; --muted: #7b7b78; --line: #cfcfcb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: A4; margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Inter Tight", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.6pt; line-height: 1.38; -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .bar { display: flex; justify-content: space-between; padding: 20px clamp(20px, 4vw, 48px); font-size: 17px; }
+  .bar a:hover, .bar button:hover { opacity: .6; }
+  .bar button { all: unset; cursor: pointer; border-bottom: 1px solid currentColor; }
+  .bar button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto 48px; padding: 12mm 15mm 10mm; background: var(--bg); display: flex; flex-direction: column; }
+  @media screen { .page { background: #f6f6f4; box-shadow: 0 1px 0 var(--line), 0 20px 60px rgba(0,0,0,.06); } }
+  @media screen and (max-width: 820px) { .page { width: 100%; min-height: 0; padding: 28px 20px; font-size: 14px; } .cols { grid-template-columns: 1fr !important; } }
+
+  .top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10mm; padding-bottom: 5.5mm; border-bottom: 1px solid var(--ink); }
+  h1 { font-size: 28pt; line-height: .96; letter-spacing: -0.035em; font-weight: 400; }
+  .contact { text-align: right; line-height: 1.5; }
+
+  .cols { display: grid; grid-template-columns: 47mm 1fr; gap: 9mm; padding-top: 5mm; flex: 1; }
+  h2 { font-size: 8.6pt; font-weight: 400; color: var(--muted); margin-bottom: 2.2mm; }
+  section + section { margin-top: 4.2mm; }
+  aside section + section { margin-top: 5.5mm; }
+  aside p + p { margin-top: 2.2mm; }
+  .yr { color: var(--muted); display: block; }
+  ul { list-style: none; }
+
+  .profile { font-size: 12.5pt; line-height: 1.18; letter-spacing: -0.02em; }
+  .job { display: grid; grid-template-columns: 19mm 1fr; gap: 0 4mm; }
+  .job + .job { margin-top: 2.8mm; }
+  .job .yr { font-variant-numeric: tabular-nums; }
+  .job h3 { font-size: 8.6pt; font-weight: 500; }
+  .job h3 span { font-weight: 400; }
+  .job ul { margin-top: 1mm; }
+  .job li { position: relative; padding-left: 3mm; }
+  .job li::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+  .job p { margin-top: .6mm; }
+  .brands { font-size: 12.5pt; line-height: 1.18; letter-spacing: -0.02em; }
+
+  @media print { .bar { display: none; } .page { margin: 0; box-shadow: none; min-height: 0; height: 296mm; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="index.html">Selin Eror</a>
+  <button type="button" onclick="window.print()">Download PDF</button>
+</div>
+
+<article class="page">
+  <header class="top">
+    <h1>Selin Eror,<br>Design Lead and<br>Art Director.</h1>
+    <div class="contact">
+      Amsterdam, Netherlands<br>
+      <a href="mailto:selineror@gmail.com">selineror@gmail.com</a><br>
+      <a href="https://www.behance.net/conibit">behance.net/conibit</a>
+    </div>
+  </header>
+
+  <div class="cols">
+    <aside>
+      <section>
+        <h2>Education</h2>
+        <p><span class="yr">2004–2008</span>Bachelor of Arts, Digital Graphics<br>California State University East Bay</p>
+        <p><span class="yr">2002–2004</span>Management of Performing Arts B.A.<br>Bilgi University</p>
+        <p><span class="yr">1999–2002</span>Lycée Français Saint Joseph</p>
+      </section>
+      <section>
+        <h2>Languages</h2>
+        <p>English, French</p>
+      </section>
+      <section>
+        <h2>Skills</h2>
+        <ul>
+          <li>Creative Leadership</li><li>Brand Strategy</li><li>Art Direction</li><li>Creative Operations</li>
+          <li>Team Development</li><li>Design Systems</li><li>Agency Management</li><li>Cross-functional Collaboration</li>
+          <li>Integrated Campaigns</li><li>Content Production</li><li>Retail &amp; E-commerce</li>
+        </ul>
+      </section>
+      <section>
+        <h2>AI Tools</h2>
+        <ul>
+          <li>Claude Code</li><li>ChatGPT</li><li>Midjourney</li><li>Google Nano Banana</li>
+          <li>Adobe Firefly</li><li>Photoshop Generative AI</li><li>Canva AI</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main>
+      <section>
+        <h2>Profile</h2>
+        <p class="profile">Senior Creative and Art Director with 15+ years of experience across international agencies, e-commerce and consumer brands.</p>
+        <p style="margin-top:2.4mm">My background covers ATL, BTL, shopper marketing, brand activations, digital and social campaigns. I enjoy developing concepts, creating visual worlds and bringing ideas to life, from the first pitch to final production. Alongside my hands-on creative work, I’ve led multidisciplinary teams and collaborated closely with clients, agencies and production partners.</p>
+      </section>
+
+      <section>
+        <h2>Work Experience</h2>
+
+        <div class="job">
+          <span class="yr">2021–2025</span>
+          <div>
+            <h3>Hepsiburada (Nasdaq)</h3>
+            <p style="margin-top:0">2022–2025 Sr. Manager / Head of Art &amp; Production<br>2021–2022 Manager / Head of Art</p>
+            <ul>
+              <li>Led a team of art directors, designers, motion designers and production specialists, while staying closely involved in the creative process.</li>
+              <li>Developed and directed creative concepts for brand campaigns, digital advertising, social media, influencer projects and ATL/BTL communications.</li>
+              <li>Worked closely with brand, marketing and commercial teams to turn briefs into creative ideas and campaigns across different channels.</li>
+              <li>Guided the team on visual direction, design execution and storytelling, ensuring consistency across campaigns and platforms.</li>
+              <li>Collaborated with external creative agencies and production partners, from initial briefs and concept presentations to final production.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <span class="yr">2018–2021</span>
+          <div>
+            <h3>WPP / Geometry Global <span>— Head of Art</span></h3>
+            <ul>
+              <li>Developed creative concepts and art direction for integrated campaigns, shopper marketing projects and brand activations.</li>
+              <li>Worked with international brands including Coca-Cola, YSL, Renault, Mondelez and Diageo, creating ideas across ATL, BTL, digital and retail.</li>
+              <li>Created visual concepts and campaign presentations, bringing ideas from the initial pitch through to execution.</li>
+              <li>Worked closely with creative teams, clients and production partners on campaigns, events and brand experiences.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <span class="yr">2017–2018</span>
+          <div>
+            <h3>Kramp Agency <span>— Sr. Art Director</span></h3>
+            <p>Created and developed concepts and design direction; managed the execution of the overall visual language. Completed the concept, design and execution of visual materials for integrated, cross-channel initiatives for brands like BBVA Garanti, J&amp;B and Hürriyet Newspapers.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <span class="yr">2015–2017</span>
+          <div>
+            <h3>Vietnam Agency <span>— Sr. Art Director</span></h3>
+            <p>Art direction and supervision for nationally run ATL campaigns for Allianz, Bioderma, Hayat Kimya and Ziylan Group.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <span class="yr">2014–2015</span>
+          <div>
+            <h3>TBWA / Being Çözüm <span>— Art Director</span></h3>
+            <p>Created art direction and digital designs for social media, media campaigns and branding.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <span class="yr">2011–2014</span>
+          <div>
+            <h3>Brick Adv. <span>— Art Director</span></h3>
+            <p>Created shopper marketing campaigns and packaging designs for Nestlé and PepsiCo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Brands I worked with</h2>
+        <p class="brands">BBVA Garanti, QNB, BNP Paribas-TEB, Unilever, Allianz, Bioderma, Coca-Cola, Red Bull, Renault, Diageo, Mondelez, PepsiCo, Nestlé, L’Oréal, Faber-Castell</p>
+      </section>
+    </main>
+  </div>
+</article>
+</body>
+</html>

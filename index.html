@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selin Eror — Design Lead & Art Director</title>
+<meta name="description" content="Selin Eror — Design Lead and Art Director in Amsterdam. Campaigns, brand identities and product launches.">
+<link rel="canonical" href="https://selineror.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://selineror.com/">
+<meta property="og:title" content="Selin Eror — Design Lead & Art Director">
+<meta property="og:description" content="Design Lead and Art Director in Amsterdam. Campaigns, brand identities and product launches.">
+<meta property="og:image" content="https://selineror.com/assets/momdays/home/1-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='30' font-weight='500' text-anchor='middle' fill='%23fff'%3ESE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ededeb;
+    --ink: #121212;
+    --muted: #7b7b78;
+    --line: #d4d4d0;
+    --pad: clamp(20px, 4vw, 48px);
+    --big: clamp(34px, 5.6vw, 76px);
+    --mid: clamp(26px, 3.4vw, 46px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Inter Tight", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px; line-height: 1.45; -webkit-font-smoothing: antialiased; text-align: center;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: auto; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .u { border-bottom: 1px solid currentColor; }
+  .u:hover { color: var(--muted); }
+
+  header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; padding: 20px var(--pad); mix-blend-mode: difference; color: #fff; }
+  header nav { display: flex; gap: 24px; }
+  header a:hover { opacity: .6; }
+  main { padding: 0 var(--pad); }
+
+  /* HOME */
+  .hello { min-height: calc(100vh - 70px); min-height: calc(100svh - 70px); display: grid; place-items: center; padding-bottom: 70px; }
+  .hello h1, .p-head h1, .block h2, .end p { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
+  .hello { position: relative; }
+  .hello h1 { font-size: var(--big); position: relative; z-index: 1; }
+  .flick { position: absolute; left: 50%; top: calc(50% - 35px); width: clamp(84px, 11vw, 150px); aspect-ratio: 808 / 632; transform: translate(-50%, -50%); border-radius: 4px; overflow: hidden; pointer-events: none; opacity: 0; }
+  .flick.on { opacity: 1; }
+  .flick img { height: 100%; object-fit: cover; }
+  .label { color: var(--muted); margin-bottom: clamp(56px, 9vw, 120px); }
+
+  .block { display: block; max-width: 1080px; margin: 0 auto clamp(96px, 15vw, 220px); text-align: left; }
+  .block h2 { position: relative; z-index: 2; display: table; font-size: var(--big); background: #fff; padding: .08em .14em .12em; margin: 0 0 -0.32em -0.14em; }
+  .collage { display: flex; gap: clamp(8px, 1.2vw, 16px); align-items: flex-start; text-align: left; }
+  .collage > div { display: grid; gap: clamp(8px, 1.2vw, 16px); min-width: 0; }
+  .collage.v0 > div:first-child { flex: 66; } .collage.v0 > div:last-child { flex: 34; }
+  .collage.v1 > div:first-child { flex: 36; margin-top: 14%; } .collage.v1 > div:last-child { flex: 64; }
+  .collage.v2 > div:first-child { flex: 56; } .collage.v2 > div:last-child { flex: 44; margin-top: 22%; }
+  .tile-c { overflow: hidden; background: var(--line); border-radius: 4px; }
+  .tile-c img { height: 100%; object-fit: cover; }
+  .tile-c video { display: block; width: 100%; height: auto; }
+  .phone { width: 100%; max-width: 300px; margin: 0 auto; padding: 3.2%; background: #111; border-radius: 13% / 6.2%; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
+  .phone .screen { aspect-ratio: 9 / 19; overflow: hidden; border-radius: 10.5% / 5%; background: #fff; }
+  .phone .strip { display: grid; gap: 4px; animation: phone-scroll 28s linear infinite; }
+  .phone .strip img { padding-bottom: 0; }
+  @keyframes phone-scroll { to { transform: translateY(calc(-50% - 2px)); } }
+  @media (prefers-reduced-motion: reduce) { .phone .strip { animation: none; } }
+  .collage .phone-tile { position: relative; z-index: 1; width: 52%; margin: -22% 0 0 -40%; } /* small phone laid over the hero image */
+  .collage:has(.phone-tile) + p { margin-top: .5em; }
+  .collage .lap-r { position: relative; z-index: 1; width: 116%; margin-top: 62%; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+  .collage .lap-up { position: relative; z-index: 1; width: 44% !important; margin: -9% 0 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+  .collage:has(.lap-up) + p { margin-top: .5em; }
+  .collage .over { position: relative; z-index: 1; width: 78%; margin: -24% -10% 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .collage:has(.over) + p { margin-top: .5em; }
+  .collage:has(.pair) + p { margin-top: .5em; }
+  .collage .pair { display: flex; gap: clamp(8px, 1.2vw, 16px); align-items: flex-start; padding-left: 10%; } .collage .pair > :first-child { flex: 52; } .collage .pair > :last-child { flex: 34; }
+  .collage.v0 .inset { width: 62%; margin-left: 12%; }
+  .collage.v1 .inset { width: 70%; }
+  .collage.v2 .inset { width: 58%; margin-left: auto; }
+  .block p { position: relative; z-index: 2; display: table; max-width: 21em; background: #fff; padding: .3em .4em .4em; margin: -1.2em 0 0 -0.14em; font-size: clamp(19px, 2.2vw, 30px); line-height: 1.08; letter-spacing: -0.02em; }
+  .tr { position: relative; z-index: 2; margin: 12px 0 0; max-width: 46em; color: var(--muted); font: 12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .tr b { font-weight: 400; color: var(--ink); }
+  .block .info { position: relative; z-index: 2; display: inline-block; margin: 10px 0 0 -0.14em; background: #fff; padding: 6px 9px; font: 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .block:hover .info { background: var(--ink); color: #fff; }
+  .block.film .video { position: relative; width: 100%; background: #191919; border-radius: 4px; overflow: hidden; }
+  .block.film .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .block.film .video + p, .block.film .tile-c + p { margin-top: .5em; }
+  .block.film .tile-c img { height: auto; }
+
+  .more { border-top: 1px solid var(--line); padding-top: clamp(56px, 8vw, 100px); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 56px) clamp(14px, 2vw, 28px); max-width: 1320px; margin: 0 auto; }
+  .tile { display: block; }
+  .tile .frame { overflow: hidden; background: var(--line); border-radius: 4px; }
+  .tile .frame img { aspect-ratio: 808 / 632; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover .frame img { transform: scale(1.03); }
+  .tile span { display: block; margin-top: 12px; }
+  .tile span + span { margin-top: 0; color: var(--muted); }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+  .end { margin-top: clamp(96px, 15vw, 220px); padding-bottom: clamp(72px, 10vw, 140px); }
+  .end p { font-size: var(--mid); line-height: 1.1; max-width: 20em; margin: 0 auto; }
+  .end p.label { font-size: 17px; letter-spacing: 0; line-height: 1.45; margin-bottom: 24px; }
+  .hire { margin-top: clamp(96px, 15vw, 220px); }
+  .hire a { font-size: var(--big); letter-spacing: -0.03em; line-height: 1.1; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 32px; }
+
+  footer { display: flex; justify-content: space-between; padding: 20px var(--pad) 28px; color: var(--muted); font-size: 15px; }
+
+  /* PROJECT */
+  .p-head { padding: clamp(72px, 12vw, 170px) 0 clamp(48px, 7vw, 96px); }
+  .p-head h1 { font-size: var(--big); }
+  .p-head p { max-width: 36em; margin: 24px auto 0; }
+  .mods { display: grid; gap: clamp(16px, 2.4vw, 32px); max-width: 1080px; margin: 0 auto; }
+  .mods img { border-radius: 4px; }
+  .mods.joined { gap: 0; } .mods.joined img { border-radius: 0; }
+  .mods .video { position: relative; width: 100%; background: #191919; margin: 0 auto; border-radius: 4px; overflow: hidden; }
+  .mods .row { display: flex; gap: clamp(16px, 2.4vw, 32px); align-items: flex-start; justify-content: center; }
+  .mods .row img, .mods .row video { flex: 1; min-width: 0; width: 0; border-radius: 4px; }
+  .mods .row video { max-width: 320px; background: #191919; }
+  @media (max-width: 520px) { .mods .row { flex-direction: column; } .mods .row img, .mods .row video { width: 100%; flex: none !important; max-width: none; } }
+  .mods .video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mods .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .mods .text { max-width: 36em; margin: 0 auto; padding: clamp(16px, 3vw, 40px) 0; }
+  .mods .credits { color: var(--muted); font-size: 15px; }
+  .p-foot { margin: clamp(80px, 12vw, 160px) 0 clamp(72px, 10vw, 140px); }
+  .p-foot small { display: block; font-size: 17px; color: var(--muted); margin-bottom: 10px; }
+  .p-foot a.next { font-size: var(--big); letter-spacing: -0.03em; line-height: 1; }
+  .p-foot a.next:hover { color: var(--muted); }
+  .p-foot .links { margin-top: 40px; }
+
+  @media (prefers-reduced-motion: reduce) { .tile .frame img { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="#/">Selin Eror</a>
+  <nav>
+    <a href="#/">Work</a>
+    <a href="#/about">About</a>
+    <a href="cv.html">CV</a>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>
+  <span>© <span id="year"></span> Selin Eror</span>
+  <span>Amsterdam</span>
+</footer>
+
+<script>
+const COVER = "assets/behance/cover/"; // local copies of the Behance covers
+const MOD = "assets/behance/mod/"; // local copies of the Behance project images
+const BE = "https://www.behance.net/gallery/";
+// Video helpers: c = Adobe (Behance) player, v = Vimeo, y = YouTube. Second argument is width / height.
+const c = (id, r = 16 / 9) => ({ v: `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%23191919`, r });
+const v = (id, r = 16 / 9) => ({ v: `https://player.vimeo.com/video/${id}`, r });
+const y = (id, r = 16 / 9) => ({ v: `https://www.youtube.com/embed/${id}`, r });
+const t = (text, credits) => ({ t: text, credits });
+
+// Order here is the order on the site.
+// g: home-page collage tiles as [image, crop position]; "C" = cover, "L" = local image.
+// t: title, b: brand (shown as "for …"), d: description, i: cover, m: images (strings), videos and text.
+const PROJECTS = [
+  { s: "momdays", trInner: true, tr: [["Yakındaki Anneler", "Moms nearby"], ["Gruplar", "Groups"], ["Ben bir anneyim, bazen…", "I’m a mom, sometimes…"], ["Asla yalnız hissetme", "Never feel alone"], ["Saat 05.12, şu an senin gibi uyanık yüzlerce anne var", "It’s 05:12 and hundreds of moms are awake just like you"]], g: [["assets/momdays/home/1-hero.jpg"], ["assets/momdays/home/2-app-icon.jpg"], ["PHONE"]], phone: [1, 2, 3, 4, 5, 6, 7].map(n => `assets/momdays/instagram/${n}.jpg`), t: "Brand, App and Social", b: "Momdays", local: "assets/momdays/home/1-hero.jpg", nocrop: true, f: ["assets/momdays/5-merch.jpg", "assets/momdays/4-app-screens.jpg", "assets/momdays/7-social-grid.jpg"],
+    d: "A friends and activities app for moms of kids aged 0-6. Brand identity, app interface, merchandise and social content.",
+    links: [["momdays.app", "https://momdays.app"], ["Instagram", "https://www.instagram.com/momdays.app/"]],
+    m: [{ local: "assets/momdays/1-app-icon.jpg" }, { local: "assets/momdays/2-hero.jpg" }, { local: "assets/momdays/3-about.jpg" }, { local: "assets/momdays/4-app-screens.jpg" }, { local: "assets/momdays/5-merch.jpg" }, { phone: true }, { local: "assets/momdays/6-instagram.jpg" }, { local: "assets/momdays/7-social-grid.jpg" }] },
+  { s: "sb-arch", t: "Brand Identity", b: "SB arch.", u: "221867775/SB-arch-Branding-Identity", local: "assets/sb-arch/3-business-card.jpg", nocrop: true, f: [],
+    d: "Brand identity for the architecture studio SB arch.: logo, stationery and website.",
+    g: [["assets/sb-arch/1-logo.jpg"], ["assets/sb-arch/2-cup.jpg"], ["assets/sb-arch/3-business-card.jpg"]],
+    m: [{ local: "assets/sb-arch/1-logo.jpg" }, { local: "assets/sb-arch/3-business-card.jpg" }, { local: "assets/sb-arch/2-cup.jpg" }, "118bdf221867775.67dbc85f81708.jpg"] },
+  { s: "balomeni", bg: "#fff", t: "Brand Identity and Packaging", b: "Balomeni", local: "assets/balomeni/2-key-visual.jpg", nocrop: true, f: ["assets/balomeni/4-portrait.jpg", "assets/balomeni/board/5-range.jpg", "assets/balomeni/board/7-stationery.jpg"],
+    d: "Brand identity and packaging for Balomeni, a skincare ritual from the olive grove: logo, palette and a face cream range.",
+    g: [["assets/balomeni/2-key-visual.jpg"], ["assets/balomeni/3-pack-shot.jpg"], ["assets/balomeni/6-hand-with-jar.jpg", "", "over"]],
+    m: [{ local: "assets/balomeni/board/1-intro.jpg" }, { local: "assets/balomeni/board/2-palette.jpg" }, { local: "assets/balomeni/board/3-brand-story.jpg" }, { local: "assets/balomeni/board/4-experience.jpg" }, { local: "assets/balomeni/board/5-range.jpg" }, { local: "assets/balomeni/board/6-photos.jpg" }, { local: "assets/balomeni/board/7-stationery.jpg" }] },
+  { s: "back-to-city", t: "Back to City Campaign", local: "assets/back-to-city/02-lounge.jpg", nocrop: true,
+    d: "A back-to-city fashion campaign and the fashion category launch: photoshoot, films, outdoor, social media and digital.",
+    g: [["assets/back-to-city/02-lounge.jpg"], ["assets/back-to-city/06-duo.jpg"], ["assets/back-to-city/15-window-bw.jpg"], ["assets/back-to-city/film-1-s.mp4"]], pair: true,
+    m: [{ local: "assets/back-to-city/04-street.jpg" }, { row: ["assets/back-to-city/05-bench.jpg", "assets/back-to-city/07-blazer.jpg"] },
+      { row: [{ mp4: "assets/back-to-city/film-1.mp4" }, { mp4: "assets/back-to-city/film-2.mp4" }] },
+      { row: ["assets/back-to-city/08-billboard-1.jpg", "assets/back-to-city/09-billboard-2.jpg"] }, { row: ["assets/back-to-city/10-poster-1.jpg", "assets/back-to-city/11-poster-2.jpg"] },
+      { local: "assets/back-to-city/13-social.jpg" }, { local: "assets/back-to-city/14-digital.jpg" },
+      t("Fashion Launch: brand elements, key visual animation, storyboard and film for the launch of the fashion category."),
+      "a8f95e155336337.635259cd00232.png", "d463d2155336337.635259ccf308b.gif", "89cf72155336337.635259ccf1d87.png", c("P2JUcoHGGB3")] },
+  { s: "golden-phi", t: "Brand Identity", b: "Golden Phi", local: "assets/golden-phi/5-home.jpg", nocrop: true,
+    d: "Brand identity for Golden Phi, an aesthetic clinic named after the golden ratio, built around a mark drawn from the letter g.",
+    g: [["assets/golden-phi/5-home.jpg"], ["assets/golden-phi/1-card.jpg", "", "lap-r"], ["assets/golden-phi/7-tote-bag.jpg", "", "lap-up"]],
+    m: [{ local: "assets/golden-phi/6-brand-board.jpg", w: 725 }, t("Agency: WOAWWORKS", true)] },
+  { s: "black-friday", hi: MOD + "4e33e3158700731.63aadc59d9a89.gif", nocrop: true, f: [MOD + "95f842158700731.6390732d9258c.jpg"], tr: [["Efsane Kasım", "Legendary November"], ["Efsane Cuma", "Legendary Friday"], ["Büyük gün", "The big day"], ["Şimdi al, şubatta öde", "Buy now, pay in February"], ["Listeni paylaş, sen de kazan", "Share your list and win"], ["Sana özel kuponlar", "Coupons just for you"], ["Akıllı alışveriş platformu", "The smart shopping platform"]], d: "Hepsiburada’s Black Friday campaign, the biggest sale of the year: campaign identity, TV spots and digital assets.", g: [["4e33e3158700731.63aadc59d9a89.gif"], ["assets/legendary-november/1-app.jpg"], ["assets/legendary-november/2-outdoor.jpg"]], t: "Black Friday", b: "Hepsiburada", u: "158700731/HEPSBURADA-EFSANE-KASIM-2022", i: "max_808/3a00f6158700731.Y3JvcCwxMTczLDkxNywxMTMsOTg.gif",
+    m: ["2f1aa9158700731.6390732d8eee6.jpg", c("RYw7cg956nj"), c("SkIRgejKJKo"), c("4-rwczoWkGH"), c("GucDJHq_Xgw"), c("79XivN-cyu2"), c("LtBIp9En4Gj"), c("PM63r5eeVkG"), "67d938158700731.6390732d94d87.jpg", c("NT43ayrRwVt"), "6a153c158700731.6390732d93b9a.jpg", c("HoKcjwPQZju"), "4e33e3158700731.63aadc59d9a89.gif", "95f842158700731.6390732d9258c.jpg"] },
+  { s: "summer-22", lv: 4, t: "Summer ’22", b: "Hepsiburada", local: "assets/summer-22/01-lounger.jpg", nocrop: true,
+    d: "Hepsiburada’s summer 2022 fashion campaign: photoshoot, film and outdoor.",
+    g: [["assets/summer-22/01-lounger.jpg"], ["assets/summer-22/film-s.mp4"], ["assets/summer-22/06-denim.jpg"]],
+    m: [{ local: "assets/summer-22/01-lounger.jpg" }, { row: ["assets/summer-22/02-knit-1.jpg", "assets/summer-22/03-knit-2.jpg", "assets/summer-22/04-knit-3.jpg"] }, { row: ["assets/summer-22/05-pattern.jpg", "assets/summer-22/06-denim.jpg", "assets/summer-22/07-crochet.jpg"] }, { mp4: "assets/summer-22/film.mp4", r: 9 / 16 }, { row: ["assets/summer-22/08-hat.jpg", "assets/summer-22/09-floral.jpg", "assets/summer-22/10-green.jpg", "assets/summer-22/15-rock.jpg"] }, { row: ["assets/summer-22/11-billboard-1.jpg", "assets/summer-22/12-billboard-2.jpg"] }, { row: ["assets/summer-22/13-poster-1.jpg", "assets/summer-22/14-poster-2.jpg"] }] },
+  { s: "basketball-sponsorship-launch", t: "Basketball Official Sponsorship Launch", b: "Hepsiburada", f: [], hv: c("KeGBiLBdM5y", 600 / 356),
+    d: "Launch film for Hepsiburada’s official basketball sponsorship.", u: "192452521/HEPSBURADA-BASKETBOL-RESM-SPONSORLUK-LANSMAN", i: "max_808_webp/a3bc56192452521.Y3JvcCw5MjUsNzI0LDE4MSww.png",
+    m: [c("KeGBiLBdM5y", 600 / 356), "30ecd3192452521.65dc68b27dc9a.png", "e86a07192452521.65dc68b27ca81.png"] },
+  { s: "hepsiburada-premium", d: "Launch campaign for Hepsiburada Premium, the retailer’s membership programme: TV spots, key visuals and digital.", g: [["assets/premium/1-key-visual.jpg"], ["assets/premium/2-billboard.jpg"], ["assets/premium/3-app-icon.jpg"]], local: "assets/premium/1-key-visual.jpg", nocrop: true, f: [MOD + "41c85b177294589.64d3aed03debc.png", MOD + "4224e3177294589.64d3aed03bdfa.png"], tr: [["Avantajların katlansın", "Multiply your perks"], ["Hediye BluTV üyeliği", "Free BluTV membership"], ["Kargo bedava", "Free shipping"], ["%3 Hepsipay Papel kazan", "Earn 3% Hepsipay Papel"], ["Premium avantajıyla BluTV’de izle", "Watch on BluTV with Premium"]], t: "Hepsiburada Premium Campaign", b: "", u: "177294589/Hepsiburada-Premium", i: "max_808_webp/bd895c177294589.Y3JvcCwzNTM5LDI3NjgsMjcxLDQxMQ.png",
+    m: ["960612177294589.64d3a93f6a44a.gif", "5a1e31177294589.64d3a93f69767.png", c("BQneHbr2QTE"), c("LA-9imcB4XV"), c("MVy2-4yRrJk"), c("S2-2MPJ_-Ag"), "0c3de0177294589.64d3aed039a00.png", "947b81177294589.64d3aed03ab90.png", "f68744177294589.64d3aed03cfd4.png", "41c85b177294589.64d3aed03debc.png", "4224e3177294589.64d3aed03bdfa.png", "abfde8177294589.64d3aed03ef16.png", c("Nq_PcqyNgVg"), "c0fc1e177294589.64faf9c563787.png"] },
+  { s: "summer-23", tr: [["Yaz", "Summer"], ["Her anı bambaşka bi’ tarz", "A different style for every moment"], ["Burada yaz bambaşka", "Summer is different here"]], d: "Hepsiburada’s summer 2023 campaign: key visuals and social video.", g: [["C"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 10%"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 50%"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 90%"]], t: "Summer ’23", b: "Hepsiburada", u: "177634249/Hepsiburada-Summer23", i: "max_808_webp/60d4ee177634249.Y3JvcCwxMjAwLDkzOCwwLDg1OA.png",
+    m: ["4ff4b2177634249.64da2e11f2f0e.png", c("CPE-7MLww7h", 600 / 1066), { mp4: "assets/summer-23-film.mp4", r: 9 / 16 }] },
+  { s: "aware-collection-launch", tr: [["%100 geri dönüştürülmüş", "100% recycled"]], d: "360° launch campaign for Paşabahçe’s Aware Collection, a glassware line made from recycled glass: animation, digital and in-store materials.", g: [["C"], ["7fab3c104702035.5f690032b4543.jpg", "50% 12%"], ["7fab3c104702035.5f690032b4543.jpg", "50% 55%"], ["7fab3c104702035.5f690032b4543.jpg", "50% 92%"]], t: "Aware Collection Product Launch", b: "Paşabahçe", u: "104702035/Pasabahce-Aware-Collection-Product-Launch", i: "max_808_webp/f47c63104702035.Y3JvcCwxMjU4LDk4NCwzMzAsMTMwNQ.jpg",
+    m: ["7fab3c104702035.5f690032b4543.jpg", c("IMW5CT-NaFP")] },
+  { s: "love-is-here", tr: [["Aşk burada", "Love is here"], ["Milyonlarca hediye burada", "Millions of gifts are here"], ["Sevgililer Günü hediyeleri", "Valentine’s Day gifts"]], t: "Love is Here", b: "Hepsiburada", u: "146967431/Hepsiburada-Valentines-Day-2022", local: "assets/love-is-here/1-logo.jpg", nocrop: true, f: [MOD + "b990fc146967431.63b30b6243f6d.jpg", MOD + "443765146967431.63b30bcc0f7c7.jpg"],
+    d: "Hepsiburada’s Valentine’s Day 2022 campaign: a month-long celebration of every kind of love, starting with self-love, built on one shared template for 360° communication.",
+    g: [["assets/love-is-here/2-key-visual.jpg"], ["assets/love-is-here/1-logo.jpg"], ["assets/love-is-here/3-brief.jpg"]],
+    m: [{ local: "assets/love-is-here/1-logo.jpg" }, { local: "assets/love-is-here/3-brief.jpg" }, { local: "assets/love-is-here/2-key-visual.jpg" }, "c1c964146967431.63b3140466219.jpg", "b990fc146967431.63b30b6243f6d.jpg", "0adc6e146967431.63b30b7fd6f87.jpg", "443765146967431.63b30bcc0f7c7.jpg", "ac1259146967431.63b30be9bbcae.jpg", "1e455d146967431.63b30c26569d5.jpg", "7bbf32146967431.63b30cf6ad714.jpg", "8f4200146967431.63b30d1bc017d.jpg", "9eac6a146967431.63b30e0f40151.jpg",
+      t("Creative Director: Akın Kalan · Head of Art: Selin Eror · Head of Copy: Ahmet Faruk Kaval · Head of Motion: Bulut Şengün · Art Directors: Tara Soysal, Yağız Hıllazlı · Copywriter: Ezgi Filiz Tozkoparan", true)] },
+  // Drafts added from the user's presentation files; titles and descriptions to be confirmed.
+  { s: "sile-park", t: "Logo and Identity", b: "Şile Park", local: "assets/silepark/4-cards.jpg", nocrop: true,
+    d: "Logo and identity for Şile Park, a wellness resort near Istanbul: three balanced stones for body, mind and soul.",
+    g: [["assets/silepark/4-cards.jpg"], ["assets/silepark/2-embossed.jpg"], ["assets/silepark/6-card-box.jpg"]],
+    m: [{ local: "assets/silepark/1-logo.jpg" }, { local: "assets/silepark/2-embossed.jpg" }, { local: "assets/silepark/4-cards.jpg" }, { row: ["assets/silepark/5-card.jpg", "assets/silepark/6-card-box.jpg"] }, { local: "assets/silepark/3-window.jpg" }, t("Agency: WOAWWORKS", true)] },
+  { s: "first-sensations", tr: [["Yeni", "New"], ["#Kliptadında", "#LikeAMusicVideo"]], t: "TV Commercial", b: "First Sensations", u: "86953307/First-Sensations-TVc-kliptadnda", i: "max_808_webp/7c995586953307.Y3JvcCw4MDgsNjMyLDAsMA.gif",
+    d: "In its first local campaign in years, First winks at the ’90s: a special Banana and Ice Mint series in cassette-shaped packs, launched with a ’90s-style commercial and Instagram filters.",
+    m: ["dac57586953307.5f2b0ef86f2fd.jpg", c("WJ4ZLN2qdEC"), "d55e9486953307.5f2b0ef86f98d.jpg",
+      t("Creative Director: Duygu Burunsuz · Copywriters: Ezgi Filiz Tozkoparan, Ömer Harmankaya · Head of Art: Selin Eror · Art Directors: Kübra Altıntaş, Arda Bogosyan", true)] },
+  { s: "dont-look-away", tr: [["Gözünü yumma", "Don’t look away"]], t: "Don’t Look Away", b: "", u: "213314069/GOEZUENUE-YUMMA", i: "max_808_webp/3236d3213314069.Y3JvcCw4MzEsNjUwLDk0LDA.jpg",
+    m: ["dce923213314069.6746d229cb125.jpg"] },
+  { s: "winter-fashion-23", tr: [["Kış modası burada ’23", "Winter fashion is here ’23"]], t: "Winter Fashion ’23", b: "Hepsiburada", local: MOD + "777400160838271.63bbd39c9881b.png", pos: "50% 3.3%", u: "160838271/Hepsiburada-Ks-Modas-23", i: "max_808_webp/c789f3160838271.Y3JvcCw4MDgsNjMyLDAsMA.png",
+    m: ["777400160838271.63bbd39c9881b.png", c("5W-K6oPtKq5", 390 / 636), "ccb648160838271.63bbd39c991b1.png"] },
+  { s: "denimburada", tr: [["#Denimburada", "#DenimIsHere"]], t: "#DenimBurada", b: "Hepsiburada", local: MOD + "5d9359155822717.635ba7e30a7dd.gif", u: "155822717/DenimBurada-Hepsiburada", i: "max_808_webp/71c498155822717.Y3JvcCw1NTksNDM3LDQyMCwyNTUz.png",
+    m: ["f23830155822717.635ba7e30b8f4.png", "c68a6f155822717.635ba7e30c898.png", "5d9359155822717.635ba7e30a7dd.gif", "a068f0155822717.635ba7e308eed.png", c("-Y-a4x4Pbro"), "e1e980155822717.635bab583ac3d.png"] },
+  { s: "recycled-aware-collection", tr: [["Çevreye karşı sorumluluklarımızın farkındayız", "We are aware of our responsibilities to the environment"]], t: "100% Recycled Aware Collection", b: "Paşabahçe", u: "104325417/PASABAHCE-100-RECYCLED-AWARE-COLLECTION", i: "max_808_webp/6cd49d104325417.Y3JvcCw1MTEsNDAwLDE4MSwxMTM.jpg",
+    m: [y("cgGXtfe93LI")] },
+  { s: "blender-is-the-new-black", t: "Blender is the new black", b: "Johnnie Walker", local: "assets/walk-to-black/1-cover.jpg", u: "61021811/Johnnie-Walker-Blender-is-the-new-black", i: "max_808_webp/157ae161021811.Y3JvcCw4NjEsNjc0LDAsMTk.png",
+    m: ["19046c61021811.5a60a87741ca4.jpg"] },
+  { s: "1500-words", tr: [["1500 Kelime", "1500 Words"], ["Hemen başla", "Start now"]], t: "1,500 Words Project", b: "Adel", local: "assets/1500-words/2-cover-square.jpg", pos: "top", u: "122405623/ADEL-1500-KELME-PROJES", i: "max_808_webp/14d1e9122405623.Y3JvcCw5MjAsNzIwLDE4MCww.jpg",
+    d: "A preschooler’s vocabulary strongly shapes later creativity and social skills. With Adel, and together with Selçuk Şirin and his team, we set out to teach preschool children 1,500 words. The 1500Kelime.com platform stands on three legs: video content, activities built around the videos, and a module for sharing those activities. At the centre of the videos is Vızvız, a character inspired by Adel’s bee.",
+    m: [{ local: "assets/1500-words/1-cover.jpg" }, "2f77e6122405623.60d97b3e732bb.jpg", "b82cfe122405623.60d97b3e73f7c.png", "22b89a122405623.60d97b3e73859.png"] },
+  { s: "wwf", tr: [["Yılda 6 kilo balık yiyoruz, 660 gramı plastik", "We eat 6 kilos of fish a year; 660 grams of it is plastic"]], t: "WWF", b: "", u: "60881255/WWF", i: "808/e619cc60881255.Y3JvcCwxMDE2LDc5NSw3MTUsNzAw.jpg",
+    m: ["39240c60881255.5a60b88c751c6.jpg"] },
+  { s: "sensibio-h2o", tr: [["Cildin kendisi ilk misel suyu yaratması için Bioderma’ya ilham verdi", "Skin itself inspired Bioderma to create the first micellar water"]], t: "Sensibio H2O", b: "Bioderma", u: "50215233/Bioderma-Sensibio-h20", i: "808/a25a4450215233.Y3JvcCwxMTM2LDg4OSwyMTgsMjU.png",
+    m: ["900e0450215233.58cfd1054f931.jpg"] },
+  { s: "damak", tr: [["Hayatını efsane kelimelerle güzelleştir", "Brighten your life with legendary words"], ["Damak paketlerindeki magnet kelimeleri toplayın, kendi efsane mesajınızı hazırlayın", "Collect the magnet words on Damak packs and write your own legendary message"]], t: "Promotional Packaging", b: "Damak", u: "25198235/Damak-promotional-packaging-shopper-marketing", i: "404/5a389325198235.Y3JvcCw0MDUwMCwzMTcwMCwwLDA.png",
+    d: "Promotional packaging and shopper marketing campaign, 2015.",
+    m: ["c7432425198235.56342b7b85980.jpg", "d2fd1f25198235.56342baf3e139.jpg", "1dda2d25198235.56342b7e00f02.jpg", "df6cd725198235.56342bb1b72a7.jpg", "a8656725198235.56342b61e63e3.jpg", "a9135825198235.56342b7e41158.png", "bb5c7825198235.56342bafb5c76.jpg"] },
+];
+const SHOW_TR = false; // small English glosses for Turkish copy in the images (data kept in each project's tr)
+const FEATURED = 7; // how many projects are shown large on the home page; the rest become a text list
+
+const abs = (x, base) => /^https?:/.test(x) ? x : base + x;
+const app = document.getElementById("app");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const link = (text, href, cls) => { const a = el("a", cls, text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+// Two-line centred title: "Title / for Brand"
+const title = (tag, p) => { const h = el(tag, "", p.t); if (p.b) h.append(el("br"), "for " + p.b); return h; };
+const oneLine = p => p.b ? `${p.t} for ${p.b}` : p.t;
+
+// Small image behind the opening line that cuts quickly through project images.
+// Only images that appear nowhere else on the home page: p.f if given, else inner-page images not used in the collage.
+let flickTimer;
+function flicker(parent) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const srcs = PROJECTS.slice(0, FEATURED).flatMap(p => {
+    if (p.f) return p.f;
+    const used = (p.g || []).filter(Boolean).map(t => t[0]);
+    return (p.m || []).map(m => typeof m === "string" ? m : m.local).filter(x => x && !used.includes(x) && !/\.gif$/.test(x)).slice(0, 2).map(x => /^assets\//.test(x) ? x : abs(x, MOD));
+  });
+  srcs.forEach(src => { new Image().src = src; });
+  const box = el("div", "flick"); box.setAttribute("aria-hidden", "true");
+  const img = el("img"); img.alt = ""; box.append(img); parent.append(box);
+  const BURST = 6, PAUSE = 4; // images shown in a row, then steps with nothing
+  let i = 0, step = 0, hold = 0; // hold: extra steps an animated image stays up so it can play
+  flickTimer = setInterval(() => {
+    if (hold) { hold--; return; }
+    if (step < BURST) { const src = srcs[i++ % srcs.length]; img.src = src; box.classList.add("on"); if (/\.gif$/.test(src)) hold = 7; }
+    else box.classList.remove("on");
+    step = (step + 1) % (BURST + PAUSE);
+  }, 320);
+}
+
+// Small English glosses for Turkish copy that appears inside the images.
+function trNote(p, max) {
+  const d = el("div", "tr");
+  p.tr.slice(0, max || p.tr.length).forEach(([a, b], i) => { if (i) d.append(" · "); d.append(el("b", "", "“" + a + "”"), " " + b); });
+  return d;
+}
+
+// A phone with the project's social posts scrolling inside it, endlessly.
+function phone(p) {
+  const ph = el("div", "phone"), sc = el("div", "screen"), st = el("div", "strip");
+  p.phone.concat(p.phone).forEach((src, i) => { const im = el("img"); im.src = src; im.alt = i < p.phone.length ? oneLine(p) + " — Instagram post" : ""; st.append(im); });
+  st.style.animationDuration = p.phone.length * 4 + "s";
+  sc.append(st); ph.append(sc); return ph;
+}
+
+// Scattered collage for a featured project: two uneven columns, three layout variants in rotation.
+function collage(p, idx) {
+  const tile = ([src, pos, cls], ratio, extra) => {
+    const d = el("div", "tile-c" + (extra ? " " + extra : "") + (cls ? " " + cls : "")); if (!p.nocrop) d.style.aspectRatio = ratio;
+    if (src === "PHONE") { const d = el("div", "phone-tile" + (extra ? " " + extra : "")); d.append(phone(p)); return d; }
+    if (/\.mp4$/.test(src)) { // silent looping film tile; plays only while on screen
+      const v = el("video"); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("aria-label", oneLine(p) + " — film");
+      new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .2 }).observe(v);
+      d.append(v); return d;
+    }
+    const img = el("img"); img.alt = oneLine(p); img.loading = idx ? "lazy" : "eager";
+    img.src = src === "C" ? abs(p.i, COVER) : src === "L" ? p.local : /^assets\//.test(src) ? src : abs(src, MOD);
+    if (p.nocrop) img.style.height = "auto";
+    if (pos) img.style.objectPosition = pos;
+    d.append(img); return d;
+  };
+  const g = p.g, box = el("div", "collage v" + (idx % 3)), l = el("div"), r = el("div");
+  if (idx % 3 === 0) { l.append(tile(g[0], "4 / 3")); if (p.pair) { const pair = el("div", "pair"); pair.append(tile(g[2], "4 / 3"), tile(g[3], "3 / 4")); l.append(pair); r.append(tile(g[1], "4 / 5")); } else { if (g[3]) l.append(tile(g[3], "16 / 10", "inset")); r.append(tile(g[1], "4 / 5")); if (g[2]) r.append(tile(g[2], "1 / 1")); } }
+  else if (idx % 3 === 1) {
+    l.append(tile(g[1], "4 / 5")); r.append(tile(g[0], "808 / 632"));
+    if (g[3]) { l.append(tile(g[2], "4 / 3")); r.append(tile(g[3], "16 / 10", "inset")); } else r.append(tile(g[2], "4 / 3", "inset"));
+  }
+  else { l.append(tile(g[0], "1 / 1")); if (g[3]) l.append(tile(g[3], "16 / 10")); r.append(tile(g[1], "4 / 3")); if (g[2][2] === "over") l.append(tile(g[2], "16 / 10")); else r.append(tile(g[2], "1 / 1", "inset")); }
+  box.append(l, r); return box;
+}
+
+function home(scrollToAbout) {
+  document.title = "Selin Eror — Design Lead & Art Director";
+  const hello = el("section", "hello");
+  const h1 = el("h1"); h1.append("Hi, I am", el("br"), "Selin Eror,", el("br"), "Design Lead and", el("br"), "Art Director", el("br"), "in Amsterdam.");
+  hello.append(h1);
+  flicker(hello);
+
+  const frag = [hello, el("p", "label", "Selected projects")];
+  let n = 0; // collage counter: video-only blocks don't shift the layout rotation of the others
+  PROJECTS.slice(0, FEATURED).forEach(p => {
+    if (p.hv || p.hi) { // video-only block: the film itself, playable in place
+      const b = el("div", "block film"), h = el("a"); h.href = "#/p/" + p.s; h.append(title("h2", p));
+      if (p.hi) { // one moving image instead of a collage; the whole block links to the project
+        const a = el("a", "block film"); a.href = h.href; const fr = el("div", "tile-c"), im = el("img"); im.src = p.hi; im.alt = oneLine(p); im.loading = "lazy"; fr.append(im);
+        a.append(title("h2", p), fr); if (p.d) a.append(el("p", "", p.d)); a.append(el("span", "info", "More Info")); frag.push(a); return;
+      }
+      const box = el("div", "video"); box.style.aspectRatio = p.hv.r;
+      const f = el("iframe"); f.src = p.hv.v; f.title = oneLine(p) + " — video";
+      f.allow = "fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true; box.append(f);
+      const i = el("a", "info", "More Info"); i.href = h.href;
+      b.append(h, box); if (p.d) b.append(el("p", "", p.d)); b.append(i); frag.push(b); return;
+    }
+    const idx = p.lv ?? n++; // lv pins a block to the collage layout it was composed for
+    const a = el("a", "block"); a.href = "#/p/" + p.s;
+    a.append(title("h2", p), collage(p, idx));
+    if (p.d) a.append(el("p", "", p.d));
+    a.append(el("span", "info", "More Info"));
+    if (SHOW_TR && p.tr && !p.trInner) a.append(trNote(p, 3)); // trInner: the Turkish copy is only on the project page
+    frag.push(a);
+  });
+
+  const more = el("section", "more");
+  more.append(el("p", "label", "More projects"));
+  const grid = el("div", "grid");
+  PROJECTS.slice(FEATURED).forEach(p => {
+    const a = el("a", "tile"); a.href = "#/p/" + p.s;
+    const frame = el("div", "frame"); const img = el("img");
+    img.src = p.local || abs(p.i, COVER); img.alt = oneLine(p); img.loading = "lazy"; frame.append(img);
+    if (p.pos) img.style.objectPosition = p.pos; // which edge survives the tile crop
+    if (p.contain) { img.style.objectFit = "contain"; frame.style.background = p.contain; } // wide cover: show it whole, never cropped
+    a.append(frame, el("span", "", p.t)); if (p.b) a.append(el("span", "", p.b));
+    grid.append(a);
+  });
+  more.append(grid);
+
+  const end = el("section", "end"); end.id = "about";
+  end.append(el("p", "label", "About"));
+  end.append(el("p", "", "I’m a Design Lead and Art Director based in Amsterdam. I work on TV, print and digital campaigns, packaging and brand identities."));
+  const links = el("div", "links");
+  [["LinkedIn", "https://tr.linkedin.com/in/selineror/"], ["Instagram", "https://instagram.com/conibit"], ["Behance", "https://www.behance.net/conibit"], ["CV", "cv.html"]]
+    .forEach(([text, href]) => links.append(link(text, href, "u")));
+  end.append(links);
+  const HIRE = "mailto:selineror@gmail.com";
+  const hire = el("div", "hire"); hire.append(el("p", "label", "Available for new projects"), link("Hire me", HIRE, "u"));
+  end.append(hire);
+
+  app.replaceChildren(...frag, more, end);
+  if (scrollToAbout) end.scrollIntoView(); else window.scrollTo(0, 0);
+}
+
+function project(slug) {
+  const idx = PROJECTS.findIndex(p => p.s === slug);
+  if (idx < 0) return home();
+  const p = PROJECTS[idx], next = PROJECTS[(idx + 1) % PROJECTS.length];
+  document.title = oneLine(p) + " — Selin Eror";
+
+  const head = el("div", "p-head");
+  head.append(title("h1", p));
+  if (p.d) head.append(el("p", "", p.d));
+  if (SHOW_TR && p.tr) { const n = trNote(p); n.style.margin = "14px auto 0"; head.append(n); }
+
+  const mods = el("div", "mods");
+  if (p.bg) { document.body.style.background = p.bg; mods.classList.add("joined"); } // board cut into slices: one page colour, no gaps
+  p.m.forEach((m, i) => {
+    if (typeof m === "string" || m.local) {
+      const img = el("img"); img.src = m.local || abs(m, MOD); img.alt = oneLine(p); img.loading = i ? "lazy" : "eager"; if (m.w) { img.style.maxWidth = m.w + "px"; img.style.justifySelf = "center"; } mods.append(img);
+    } else if (m.row) {
+      // Several images or films side by side at one height: each takes a share of the width equal to its aspect ratio.
+      const row = el("div", "row");
+      m.row.forEach(x => {
+        if (x.mp4) { const f = el("video"); f.src = x.mp4; f.controls = true; f.playsInline = true; f.preload = "metadata"; f.style.flex = "0.5625"; f.style.aspectRatio = "9 / 16"; row.append(f); }
+        else { const img = el("img"); img.alt = oneLine(p); img.loading = "lazy"; img.onload = () => { img.style.flex = String(img.naturalWidth / img.naturalHeight); }; img.src = x; row.append(img); }
+      });
+      mods.append(row);
+    } else if (m.phone) {
+      mods.append(phone(p));
+    } else if (m.mp4) {
+      const box = el("div", "video"); box.style.aspectRatio = m.r;
+      if (m.r < 1) box.style.maxWidth = "420px";
+      const f = el("video"); f.src = m.mp4; f.controls = true; f.playsInline = true; f.preload = "metadata";
+      box.append(f); mods.append(box);
+    } else if (m.v) {
+      const box = el("div", "video"); box.style.aspectRatio = m.r;
+      if (m.r < 1) box.style.maxWidth = "420px";
+      const f = el("iframe"); f.src = m.v; f.title = oneLine(p) + " — video"; f.loading = "lazy";
+      f.allow = "fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true;
+      box.append(f); mods.append(box);
+    } else if (m.t) {
+      mods.append(el("p", "text" + (m.credits ? " credits" : ""), m.t));
+    }
+  });
+
+  const foot = el("div", "p-foot");
+  foot.append(el("small", "", "Next project"));
+  const nx = link("", "#/p/" + next.s, "next"); nx.append(next.t); if (next.b) nx.append(el("br"), "for " + next.b);
+  foot.append(nx);
+  const links = el("div", "links");
+  (p.links || []).forEach(([text, href]) => links.append(link(text + " ↗", href, "u")));
+  links.append(link("All work", "#/", "u"));
+  foot.append(links);
+
+  app.replaceChildren(head, mods, foot);
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  clearInterval(flickTimer);
+  document.body.style.background = "";
+  const h = location.hash.replace(/^#\/?/, "");
+  if (h.startsWith("p/")) project(h.slice(2));
+  else home(h === "about");
+}
+addEventListener("hashchange", route);
+document.getElementById("year").textContent = new Date().getFullYear();
+route();
+
+// Local preview only: reload when this file changes on disk, so an open tab never shows an old version.
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  let stamp = null;
+  setInterval(async () => {
+    try {
+      const r = await fetch(location.pathname, { method: "HEAD", cache: "no-store" });
+      const m = r.headers.get("last-modified");
+      if (stamp && m && m !== stamp) location.reload();
+      stamp = m || stamp;
+    } catch (e) {}
+  }, 3000);
+}
+</script>
+</body>
+</html>
