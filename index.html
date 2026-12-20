@@ -40,6 +40,7 @@
 
   header { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; padding: 20px var(--pad); mix-blend-mode: difference; color: #fff; }
   header nav { display: flex; gap: 24px; }
+  @media (max-width: 700px) { header { mix-blend-mode: normal; color: var(--ink); background: inherit; padding-top: 14px; padding-bottom: 14px; } } /* solid bar on phones so it never runs through a heading */
   header a:hover { opacity: .6; }
   main { padding: 0 var(--pad); }
 
@@ -117,6 +118,7 @@
   .p-head p { max-width: 36em; margin: 24px auto 0; }
   .mods { display: grid; gap: clamp(16px, 2.4vw, 32px); max-width: 1080px; margin: 0 auto; }
   .mods img { border-radius: 4px; }
+  .mods .loop { border-radius: 4px; overflow: hidden; background: #000; } .mods .loop video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .mods.joined { gap: 0; } .mods.joined img { border-radius: 0; }
   .mods .video { position: relative; width: 100%; background: #191919; margin: 0 auto; border-radius: 4px; overflow: hidden; }
   .mods .row { display: flex; gap: clamp(16px, 2.4vw, 32px); align-items: flex-start; justify-content: center; }
@@ -165,33 +167,33 @@ const t = (text, credits) => ({ t: text, credits });
 // g: home-page collage tiles as [image, crop position]; "C" = cover, "L" = local image.
 // t: title, b: brand (shown as "for …"), d: description, i: cover, m: images (strings), videos and text.
 const PROJECTS = [
-  { s: "momdays", trInner: true, tr: [["Yakındaki Anneler", "Moms nearby"], ["Gruplar", "Groups"], ["Ben bir anneyim, bazen…", "I’m a mom, sometimes…"], ["Asla yalnız hissetme", "Never feel alone"], ["Saat 05.12, şu an senin gibi uyanık yüzlerce anne var", "It’s 05:12 and hundreds of moms are awake just like you"]], g: [["assets/momdays/home/1-hero.jpg"], ["assets/momdays/home/2-app-icon.jpg"], ["PHONE"]], phone: [1, 2, 3, 4, 5, 6, 7].map(n => `assets/momdays/instagram/${n}.jpg`), t: "Brand, App and Social", b: "Momdays", local: "assets/momdays/home/1-hero.jpg", nocrop: true, f: ["assets/momdays/5-merch.jpg", "assets/momdays/4-app-screens.jpg", "assets/momdays/7-social-grid.jpg"],
-    d: "A friends and activities app for moms of kids aged 0-6. Brand identity, app interface, merchandise and social content.",
+  { s: "momdays", trInner: true, tr: [["Yakındaki Anneler", "Moms nearby"], ["Gruplar", "Groups"], ["Ben bir anneyim, bazen…", "I’m a mom, sometimes…"], ["Asla yalnız hissetme", "Never feel alone"], ["Saat 05.12, şu an senin gibi uyanık yüzlerce anne var", "It’s 05:12 and hundreds of moms are awake just like you"]], g: [["assets/momdays/home/1-hero.jpg"], ["assets/momdays/home/2-app-icon.jpg"], ["PHONE"]], phone: [1, 2, 3, 4, 5, 6, 7].map(n => `assets/momdays/instagram/${n}.jpg`), t: "Brand, App and Social", b: "Momdays", local: "assets/momdays/home/1-hero.jpg", nocrop: true, f: ["assets/flick/momdays-5-merch.jpg", "assets/flick/momdays-4-app-screens.jpg"],
+    d: "A friends and activities app for moms of kids aged 0–6. Brand identity, app interface, merchandise and social content.",
     links: [["momdays.app", "https://momdays.app"], ["Instagram", "https://www.instagram.com/momdays.app/"]],
     m: [{ local: "assets/momdays/1-app-icon.jpg" }, { local: "assets/momdays/2-hero.jpg" }, { local: "assets/momdays/3-about.jpg" }, { local: "assets/momdays/4-app-screens.jpg" }, { local: "assets/momdays/5-merch.jpg" }, { phone: true }, { local: "assets/momdays/6-instagram.jpg" }, { local: "assets/momdays/7-social-grid.jpg" }] },
   { s: "sb-arch", t: "Brand Identity", b: "SB arch.", u: "221867775/SB-arch-Branding-Identity", local: "assets/sb-arch/3-business-card.jpg", nocrop: true, f: [],
-    d: "Brand identity for the architecture studio SB arch.: logo, stationery and website.",
+    d: "Brand identity for SB arch., an architecture studio: logo, stationery and website.",
     g: [["assets/sb-arch/1-logo.jpg"], ["assets/sb-arch/2-cup.jpg"], ["assets/sb-arch/3-business-card.jpg"]],
     m: [{ local: "assets/sb-arch/1-logo.jpg" }, { local: "assets/sb-arch/3-business-card.jpg" }, { local: "assets/sb-arch/2-cup.jpg" }, "118bdf221867775.67dbc85f81708.jpg"] },
-  { s: "balomeni", bg: "#fff", t: "Brand Identity and Packaging", b: "Balomeni", local: "assets/balomeni/2-key-visual.jpg", nocrop: true, f: ["assets/balomeni/4-portrait.jpg", "assets/balomeni/board/5-range.jpg", "assets/balomeni/board/7-stationery.jpg"],
+  { s: "balomeni", bg: "#fff", t: "Brand Identity and Packaging", b: "Balomeni", local: "assets/balomeni/2-key-visual.jpg", nocrop: true, f: ["assets/flick/balomeni-board-5-range.jpg", "assets/flick/balomeni-board-7-stationery.jpg"],
     d: "Brand identity and packaging for Balomeni, a skincare ritual from the olive grove: logo, palette and a face cream range.",
     g: [["assets/balomeni/2-key-visual.jpg"], ["assets/balomeni/3-pack-shot.jpg"], ["assets/balomeni/6-hand-with-jar.jpg", "", "over"]],
     m: [{ local: "assets/balomeni/board/1-intro.jpg" }, { local: "assets/balomeni/board/2-palette.jpg" }, { local: "assets/balomeni/board/3-brand-story.jpg" }, { local: "assets/balomeni/board/4-experience.jpg" }, { local: "assets/balomeni/board/5-range.jpg" }, { local: "assets/balomeni/board/6-photos.jpg" }, { local: "assets/balomeni/board/7-stationery.jpg" }] },
-  { s: "back-to-city", t: "Back to City Campaign", local: "assets/back-to-city/02-lounge.jpg", nocrop: true,
+  { s: "back-to-city", t: "Back to City Campaign", local: "assets/back-to-city/02-lounge.jpg", nocrop: true, f: ["assets/flick/back-to-city-04-street.jpg", "assets/flick/back-to-city-05-bench.jpg"],
     d: "A back-to-city fashion campaign and the fashion category launch: photoshoot, films, outdoor, social media and digital.",
     g: [["assets/back-to-city/02-lounge.jpg"], ["assets/back-to-city/06-duo.jpg"], ["assets/back-to-city/15-window-bw.jpg"], ["assets/back-to-city/film-1-s.mp4"]], pair: true,
     m: [{ local: "assets/back-to-city/04-street.jpg" }, { row: ["assets/back-to-city/05-bench.jpg", "assets/back-to-city/07-blazer.jpg"] },
       { row: [{ mp4: "assets/back-to-city/film-1.mp4" }, { mp4: "assets/back-to-city/film-2.mp4" }] },
       { row: ["assets/back-to-city/08-billboard-1.jpg", "assets/back-to-city/09-billboard-2.jpg"] }, { row: ["assets/back-to-city/10-poster-1.jpg", "assets/back-to-city/11-poster-2.jpg"] },
       { local: "assets/back-to-city/13-social.jpg" }, { local: "assets/back-to-city/14-digital.jpg" },
-      t("Fashion Launch: brand elements, key visual animation, storyboard and film for the launch of the fashion category."),
-      "a8f95e155336337.635259cd00232.png", "d463d2155336337.635259ccf308b.gif", "89cf72155336337.635259ccf1d87.png", c("P2JUcoHGGB3")] },
-  { s: "golden-phi", t: "Brand Identity", b: "Golden Phi", local: "assets/golden-phi/5-home.jpg", nocrop: true,
+      t("Fashion Launch: key visual animation, storyboard and film for the launch of the fashion category."),
+      "d463d2155336337.635259ccf308b.gif", "89cf72155336337.635259ccf1d87.png", c("P2JUcoHGGB3")] },
+  { s: "golden-phi", t: "Brand Identity", b: "Golden Phi", local: "assets/golden-phi/5-home.jpg", nocrop: true, f: [],
     d: "Brand identity for Golden Phi, an aesthetic clinic named after the golden ratio, built around a mark drawn from the letter g.",
     g: [["assets/golden-phi/5-home.jpg"], ["assets/golden-phi/1-card.jpg", "", "lap-r"], ["assets/golden-phi/7-tote-bag.jpg", "", "lap-up"]],
     m: [{ local: "assets/golden-phi/6-brand-board.jpg", w: 725 }, t("Agency: WOAWWORKS", true)] },
-  { s: "black-friday", hi: MOD + "4e33e3158700731.63aadc59d9a89.gif", nocrop: true, f: [MOD + "95f842158700731.6390732d9258c.jpg"], tr: [["Efsane Kasım", "Legendary November"], ["Efsane Cuma", "Legendary Friday"], ["Büyük gün", "The big day"], ["Şimdi al, şubatta öde", "Buy now, pay in February"], ["Listeni paylaş, sen de kazan", "Share your list and win"], ["Sana özel kuponlar", "Coupons just for you"], ["Akıllı alışveriş platformu", "The smart shopping platform"]], d: "Hepsiburada’s Black Friday campaign, the biggest sale of the year: campaign identity, TV spots and digital assets.", g: [["4e33e3158700731.63aadc59d9a89.gif"], ["assets/legendary-november/1-app.jpg"], ["assets/legendary-november/2-outdoor.jpg"]], t: "Black Friday", b: "Hepsiburada", u: "158700731/HEPSBURADA-EFSANE-KASIM-2022", i: "max_808/3a00f6158700731.Y3JvcCwxMTczLDkxNywxMTMsOTg.gif",
-    m: ["2f1aa9158700731.6390732d8eee6.jpg", c("RYw7cg956nj"), c("SkIRgejKJKo"), c("4-rwczoWkGH"), c("GucDJHq_Xgw"), c("79XivN-cyu2"), c("LtBIp9En4Gj"), c("PM63r5eeVkG"), "67d938158700731.6390732d94d87.jpg", c("NT43ayrRwVt"), "6a153c158700731.6390732d93b9a.jpg", c("HoKcjwPQZju"), "4e33e3158700731.63aadc59d9a89.gif", "95f842158700731.6390732d9258c.jpg"] },
+  { s: "black-friday", hi: "assets/black-friday/star.mp4", hr: 1200 / 874, nocrop: true, f: [], tr: [["Efsane Kasım", "Legendary November"], ["Efsane Cuma", "Legendary Friday"], ["Büyük gün", "The big day"], ["Şimdi al, şubatta öde", "Buy now, pay in February"], ["Listeni paylaş, sen de kazan", "Share your list and win"], ["Sana özel kuponlar", "Coupons just for you"], ["Akıllı alışveriş platformu", "The smart shopping platform"]], d: "Hepsiburada’s Black Friday campaign, the biggest sale of the year: campaign identity, TV spots and digital assets.", t: "Black Friday", b: "Hepsiburada", u: "158700731/HEPSBURADA-EFSANE-KASIM-2022", i: "max_808/3a00f6158700731.Y3JvcCwxMTczLDkxNywxMTMsOTg.gif",
+    m: ["2f1aa9158700731.6390732d8eee6.jpg", c("RYw7cg956nj"), c("SkIRgejKJKo"), c("4-rwczoWkGH"), c("GucDJHq_Xgw"), c("79XivN-cyu2"), c("LtBIp9En4Gj"), c("PM63r5eeVkG"), "67d938158700731.6390732d94d87.jpg", c("NT43ayrRwVt"), "6a153c158700731.6390732d93b9a.jpg", c("HoKcjwPQZju"), { loop: "assets/black-friday/star.mp4", r: 1200 / 874 }, "95f842158700731.6390732d9258c.jpg"] },
   { s: "summer-22", lv: 4, t: "Summer ’22", b: "Hepsiburada", local: "assets/summer-22/01-lounger.jpg", nocrop: true,
     d: "Hepsiburada’s summer 2022 fashion campaign: photoshoot, film and outdoor.",
     g: [["assets/summer-22/01-lounger.jpg"], ["assets/summer-22/film-s.mp4"], ["assets/summer-22/06-denim.jpg"]],
@@ -200,7 +202,7 @@ const PROJECTS = [
     d: "Launch film for Hepsiburada’s official basketball sponsorship.", u: "192452521/HEPSBURADA-BASKETBOL-RESM-SPONSORLUK-LANSMAN", i: "max_808_webp/a3bc56192452521.Y3JvcCw5MjUsNzI0LDE4MSww.png",
     m: [c("KeGBiLBdM5y", 600 / 356), "30ecd3192452521.65dc68b27dc9a.png", "e86a07192452521.65dc68b27ca81.png"] },
   { s: "hepsiburada-premium", d: "Launch campaign for Hepsiburada Premium, the retailer’s membership programme: TV spots, key visuals and digital.", g: [["assets/premium/1-key-visual.jpg"], ["assets/premium/2-billboard.jpg"], ["assets/premium/3-app-icon.jpg"]], local: "assets/premium/1-key-visual.jpg", nocrop: true, f: [MOD + "41c85b177294589.64d3aed03debc.png", MOD + "4224e3177294589.64d3aed03bdfa.png"], tr: [["Avantajların katlansın", "Multiply your perks"], ["Hediye BluTV üyeliği", "Free BluTV membership"], ["Kargo bedava", "Free shipping"], ["%3 Hepsipay Papel kazan", "Earn 3% Hepsipay Papel"], ["Premium avantajıyla BluTV’de izle", "Watch on BluTV with Premium"]], t: "Hepsiburada Premium Campaign", b: "", u: "177294589/Hepsiburada-Premium", i: "max_808_webp/bd895c177294589.Y3JvcCwzNTM5LDI3NjgsMjcxLDQxMQ.png",
-    m: ["960612177294589.64d3a93f6a44a.gif", "5a1e31177294589.64d3a93f69767.png", c("BQneHbr2QTE"), c("LA-9imcB4XV"), c("MVy2-4yRrJk"), c("S2-2MPJ_-Ag"), "0c3de0177294589.64d3aed039a00.png", "947b81177294589.64d3aed03ab90.png", "f68744177294589.64d3aed03cfd4.png", "41c85b177294589.64d3aed03debc.png", "4224e3177294589.64d3aed03bdfa.png", "abfde8177294589.64d3aed03ef16.png", c("Nq_PcqyNgVg"), "c0fc1e177294589.64faf9c563787.png"] },
+    m: [{ loop: "assets/premium/intro.mp4", r: 1200 / 966 }, "5a1e31177294589.64d3a93f69767.png", c("BQneHbr2QTE"), c("LA-9imcB4XV"), c("MVy2-4yRrJk"), c("S2-2MPJ_-Ag"), "0c3de0177294589.64d3aed039a00.png", "947b81177294589.64d3aed03ab90.png", "f68744177294589.64d3aed03cfd4.png", "41c85b177294589.64d3aed03debc.png", "4224e3177294589.64d3aed03bdfa.png", "abfde8177294589.64d3aed03ef16.png", c("Nq_PcqyNgVg"), "c0fc1e177294589.64faf9c563787.png"] },
   { s: "summer-23", tr: [["Yaz", "Summer"], ["Her anı bambaşka bi’ tarz", "A different style for every moment"], ["Burada yaz bambaşka", "Summer is different here"]], d: "Hepsiburada’s summer 2023 campaign: key visuals and social video.", g: [["C"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 10%"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 50%"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 90%"]], t: "Summer ’23", b: "Hepsiburada", u: "177634249/Hepsiburada-Summer23", i: "max_808_webp/60d4ee177634249.Y3JvcCwxMjAwLDkzOCwwLDg1OA.png",
     m: ["4ff4b2177634249.64da2e11f2f0e.png", c("CPE-7MLww7h", 600 / 1066), { mp4: "assets/summer-23-film.mp4", r: 9 / 16 }] },
   { s: "aware-collection-launch", tr: [["%100 geri dönüştürülmüş", "100% recycled"]], d: "360° launch campaign for Paşabahçe’s Aware Collection, a glassware line made from recycled glass: animation, digital and in-store materials.", g: [["C"], ["7fab3c104702035.5f690032b4543.jpg", "50% 12%"], ["7fab3c104702035.5f690032b4543.jpg", "50% 55%"], ["7fab3c104702035.5f690032b4543.jpg", "50% 92%"]], t: "Aware Collection Product Launch", b: "Paşabahçe", u: "104702035/Pasabahce-Aware-Collection-Product-Launch", i: "max_808_webp/f47c63104702035.Y3JvcCwxMjU4LDk4NCwzMzAsMTMwNQ.jpg",
@@ -221,20 +223,22 @@ const PROJECTS = [
       t("Creative Director: Duygu Burunsuz · Copywriters: Ezgi Filiz Tozkoparan, Ömer Harmankaya · Head of Art: Selin Eror · Art Directors: Kübra Altıntaş, Arda Bogosyan", true)] },
   { s: "dont-look-away", tr: [["Gözünü yumma", "Don’t look away"]], t: "Don’t Look Away", b: "", u: "213314069/GOEZUENUE-YUMMA", i: "max_808_webp/3236d3213314069.Y3JvcCw4MzEsNjUwLDk0LDA.jpg",
     m: ["dce923213314069.6746d229cb125.jpg"] },
-  { s: "winter-fashion-23", tr: [["Kış modası burada ’23", "Winter fashion is here ’23"]], t: "Winter Fashion ’23", b: "Hepsiburada", local: MOD + "777400160838271.63bbd39c9881b.png", pos: "50% 3.3%", u: "160838271/Hepsiburada-Ks-Modas-23", i: "max_808_webp/c789f3160838271.Y3JvcCw4MDgsNjMyLDAsMA.png",
+  { s: "winter-fashion-23", tr: [["Kış modası burada ’23", "Winter fashion is here ’23"]], t: "Winter Fashion ’23", b: "Hepsiburada", local: "assets/covers/winter-fashion-23.jpg",
+    d: "Hepsiburada’s winter 2023 fashion campaign: photoshoot, film and digital.", u: "160838271/Hepsiburada-Ks-Modas-23", i: "max_808_webp/c789f3160838271.Y3JvcCw4MDgsNjMyLDAsMA.png",
     m: ["777400160838271.63bbd39c9881b.png", c("5W-K6oPtKq5", 390 / 636), "ccb648160838271.63bbd39c991b1.png"] },
-  { s: "denimburada", tr: [["#Denimburada", "#DenimIsHere"]], t: "#DenimBurada", b: "Hepsiburada", local: MOD + "5d9359155822717.635ba7e30a7dd.gif", u: "155822717/DenimBurada-Hepsiburada", i: "max_808_webp/71c498155822717.Y3JvcCw1NTksNDM3LDQyMCwyNTUz.png",
-    m: ["f23830155822717.635ba7e30b8f4.png", "c68a6f155822717.635ba7e30c898.png", "5d9359155822717.635ba7e30a7dd.gif", "a068f0155822717.635ba7e308eed.png", c("-Y-a4x4Pbro"), "e1e980155822717.635bab583ac3d.png"] },
-  { s: "recycled-aware-collection", tr: [["Çevreye karşı sorumluluklarımızın farkındayız", "We are aware of our responsibilities to the environment"]], t: "100% Recycled Aware Collection", b: "Paşabahçe", u: "104325417/PASABAHCE-100-RECYCLED-AWARE-COLLECTION", i: "max_808_webp/6cd49d104325417.Y3JvcCw1MTEsNDAwLDE4MSwxMTM.jpg",
+  { s: "denimburada", tr: [["#Denimburada", "#DenimIsHere"]], t: "#DenimBurada", b: "Hepsiburada", d: "A denim campaign for Hepsiburada: key visuals, animation and film.", local: MOD + "5d9359155822717.635ba7e30a7dd.gif", u: "155822717/DenimBurada-Hepsiburada", i: "max_808_webp/71c498155822717.Y3JvcCw1NTksNDM3LDQyMCwyNTUz.png",
+    m: ["f23830155822717.635ba7e30b8f4.png", "c68a6f155822717.635ba7e30c898.png", "5d9359155822717.635ba7e30a7dd.gif", "a068f0155822717.635ba7e308eed.png", c("-Y-a4x4Pbro")] },
+  { s: "recycled-aware-collection", tr: [["Çevreye karşı sorumluluklarımızın farkındayız", "We are aware of our responsibilities to the environment"]], t: "100% Recycled Aware Collection", b: "Paşabahçe", d: "Film for Paşabahçe’s Aware collection, glassware made from 100% recycled glass.", u: "104325417/PASABAHCE-100-RECYCLED-AWARE-COLLECTION", i: "max_808_webp/6cd49d104325417.Y3JvcCw1MTEsNDAwLDE4MSwxMTM.jpg",
     m: [y("cgGXtfe93LI")] },
-  { s: "blender-is-the-new-black", t: "Blender is the new black", b: "Johnnie Walker", local: "assets/walk-to-black/1-cover.jpg", u: "61021811/Johnnie-Walker-Blender-is-the-new-black", i: "max_808_webp/157ae161021811.Y3JvcCw4NjEsNjc0LDAsMTk.png",
+  { s: "blender-is-the-new-black", t: "Blender Is the New Black", b: "Johnnie Walker", d: "Cocktail posters for Johnnie Walker’s #WalkToBlack series.", local: "assets/walk-to-black/1-cover.jpg", u: "61021811/Johnnie-Walker-Blender-is-the-new-black", i: "max_808_webp/157ae161021811.Y3JvcCw4NjEsNjc0LDAsMTk.png",
     m: ["19046c61021811.5a60a87741ca4.jpg"] },
   { s: "1500-words", bg: "#fff", tr: [["1500 Kelime", "1500 Words"], ["Hemen başla", "Start now"]], t: "1,500 Words Project", b: "Adel", local: "assets/1500-words/2-cover-square.jpg", pos: "top", u: "122405623/ADEL-1500-KELME-PROJES", i: "max_808_webp/14d1e9122405623.Y3JvcCw5MjAsNzIwLDE4MCww.jpg",
-    d: "A preschooler’s vocabulary strongly shapes later creativity and social skills. With Adel, and together with Selçuk Şirin and his team, we set out to teach preschool children 1,500 words. The 1500Kelime.com platform stands on three legs: video content, activities built around the videos, and a module for sharing those activities. At the centre of the videos is Vızvız, a character inspired by Adel’s bee.",
+    d: "A preschooler’s vocabulary strongly shapes later creativity and social skills. With Adel, and together with Selçuk Şirin and his team, we set out to teach preschool children 1,500 words. The 1500Kelime.com platform is built on three parts: video content, activities built around the videos, and a module for sharing those activities. At the centre of the videos is Vızvız, a character inspired by Adel’s bee.",
     m: [{ local: "assets/1500-words/3-inner-page.jpg" }] },
-  { s: "wwf", tr: [["Yılda 6 kilo balık yiyoruz, 660 gramı plastik", "We eat 6 kilos of fish a year; 660 grams of it is plastic"]], t: "WWF", b: "", u: "60881255/WWF", i: "808/e619cc60881255.Y3JvcCwxMDE2LDc5NSw3MTUsNzAw.jpg",
-    m: ["39240c60881255.5a60b88c751c6.jpg"] },
-  { s: "sensibio-h2o", tr: [["Cildin kendisi ilk misel suyu yaratması için Bioderma’ya ilham verdi", "Skin itself inspired Bioderma to create the first micellar water"]], t: "Sensibio H2O", b: "Bioderma", u: "50215233/Bioderma-Sensibio-h20", i: "808/a25a4450215233.Y3JvcCwxMTM2LDg4OSwyMTgsMjU.png",
+  { s: "wwf", tr: [["Yılda 6 kilo balık yiyoruz, 660 gramı plastik", "We eat 6 kilos of fish a year; 660 grams of it is plastic"]], t: "WWF", b: "", local: "assets/wwf/cover.jpg",
+    d: "An awareness campaign for WWF on plastic in the oceans: we eat 6 kg of fish a year, and 660 grams of it is plastic.", u: "60881255/WWF", i: "808/e619cc60881255.Y3JvcCwxMDE2LDc5NSw3MTUsNzAw.jpg",
+    m: [{ local: "assets/wwf/1.jpg" }, { local: "assets/wwf/2.jpg" }] },
+  { s: "sensibio-h2o", tr: [["Cildin kendisi ilk misel suyu yaratması için Bioderma’ya ilham verdi", "Skin itself inspired Bioderma to create the first micellar water"]], t: "Sensibio H2O", b: "Bioderma", d: "Campaign for Bioderma Sensibio H2O, the first micellar water.", u: "50215233/Bioderma-Sensibio-h20", i: "808/a25a4450215233.Y3JvcCwxMTM2LDg4OSwyMTgsMjU.png",
     m: ["900e0450215233.58cfd1054f931.jpg"] },
   { s: "damak", tr: [["Hayatını efsane kelimelerle güzelleştir", "Brighten your life with legendary words"], ["Damak paketlerindeki magnet kelimeleri toplayın, kendi efsane mesajınızı hazırlayın", "Collect the magnet words on Damak packs and write your own legendary message"]], t: "Promotional Packaging", b: "Damak", u: "25198235/Damak-promotional-packaging-shopper-marketing", i: "404/5a389325198235.Y3JvcCw0MDUwMCwzMTcwMCwwLDA.png",
     d: "Promotional packaging and shopper marketing campaign, 2015.",
@@ -281,6 +285,14 @@ function trNote(p, max) {
   return d;
 }
 
+// Silent looping video (the lightweight stand-in for a GIF); plays only while on screen, never with reduced motion.
+function loopVideo(src, label) {
+  const v = el("video"); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("aria-label", label);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.controls = true; return v; }
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .2 }).observe(v);
+  return v;
+}
+
 // A phone with the project's social posts scrolling inside it, endlessly.
 function phone(p) {
   const ph = el("div", "phone"), sc = el("div", "screen"), st = el("div", "strip");
@@ -294,11 +306,7 @@ function collage(p, idx) {
   const tile = ([src, pos, cls], ratio, extra) => {
     const d = el("div", "tile-c" + (extra ? " " + extra : "") + (cls ? " " + cls : "")); if (!p.nocrop) d.style.aspectRatio = ratio;
     if (src === "PHONE") { const d = el("div", "phone-tile" + (extra ? " " + extra : "")); d.append(phone(p)); return d; }
-    if (/\.mp4$/.test(src)) { // silent looping film tile; plays only while on screen
-      const v = el("video"); v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("aria-label", oneLine(p) + " — film");
-      new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .2 }).observe(v);
-      d.append(v); return d;
-    }
+    if (/\.mp4$/.test(src)) { d.append(loopVideo(src, oneLine(p) + " — film")); return d; }
     const img = el("img"); img.alt = oneLine(p); img.loading = idx ? "lazy" : "eager";
     img.src = src === "C" ? abs(p.i, COVER) : src === "L" ? p.local : /^assets\//.test(src) ? src : abs(src, MOD);
     if (p.nocrop) img.style.height = "auto";
@@ -328,7 +336,9 @@ function home(scrollToAbout) {
     if (p.hv || p.hi) { // video-only block: the film itself, playable in place
       const b = el("div", "block film"), h = el("a"); h.href = "#/p/" + p.s; h.append(title("h2", p));
       if (p.hi) { // one moving image instead of a collage; the whole block links to the project
-        const a = el("a", "block film"); a.href = h.href; const fr = el("div", "tile-c"), im = el("img"); im.src = p.hi; im.alt = oneLine(p); im.loading = "lazy"; fr.append(im);
+        const a = el("a", "block film"); a.href = h.href; const fr = el("div", "tile-c");
+        if (/\.mp4$/.test(p.hi)) { fr.style.aspectRatio = p.hr; fr.append(loopVideo(p.hi, oneLine(p))); }
+        else { const im = el("img"); im.src = p.hi; im.alt = oneLine(p); im.loading = "lazy"; fr.append(im); }
         a.append(title("h2", p), fr); if (p.d) a.append(el("p", "", p.d)); a.append(el("span", "info", "More Info")); frag.push(a); return;
       }
       const box = el("div", "video"); box.style.aspectRatio = p.hv.r;
@@ -364,7 +374,7 @@ function home(scrollToAbout) {
   end.append(el("p", "label", "About"));
   end.append(el("p", "", "I’m a Design Lead and Art Director based in Amsterdam. I work on TV, print and digital campaigns, packaging and brand identities."));
   const links = el("div", "links");
-  [["LinkedIn", "https://tr.linkedin.com/in/selineror/"], ["Instagram", "https://instagram.com/conibit"], ["Behance", "https://www.behance.net/conibit"], ["CV", "cv.html"]]
+  [["LinkedIn", "https://www.linkedin.com/in/selineror/"], ["Instagram", "https://instagram.com/conibit"], ["Behance", "https://www.behance.net/conibit"], ["CV", "cv.html"]]
     .forEach(([text, href]) => links.append(link(text, href, "u")));
   end.append(links);
   const HIRE = "mailto:selineror@gmail.com";
@@ -399,6 +409,8 @@ function project(slug) {
         else { const img = el("img"); img.alt = oneLine(p); img.loading = "lazy"; img.onload = () => { img.style.flex = String(img.naturalWidth / img.naturalHeight); }; img.src = x; row.append(img); }
       });
       mods.append(row);
+    } else if (m.loop) {
+      const box = el("div", "loop"); box.style.aspectRatio = m.r; box.append(loopVideo(m.loop, oneLine(p))); mods.append(box);
     } else if (m.phone) {
       mods.append(phone(p));
     } else if (m.mp4) {
