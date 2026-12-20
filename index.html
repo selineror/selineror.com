@@ -216,7 +216,7 @@ const PROJECTS = [
     d: "Logo and identity for Şile Park, a wellness resort near Istanbul: three balanced stones for body, mind and soul.",
     g: [["assets/silepark/4-cards.jpg"], ["assets/silepark/2-embossed.jpg"], ["assets/silepark/6-card-box.jpg"]],
     m: [{ local: "assets/silepark/1-logo.jpg" }, { local: "assets/silepark/2-embossed.jpg" }, { local: "assets/silepark/4-cards.jpg" }, { row: ["assets/silepark/5-card.jpg", "assets/silepark/6-card-box.jpg"] }, { local: "assets/silepark/3-window.jpg" }, t("Agency: WOAWWORKS", true)] },
-  { s: "dont-look-away", tr: [["Gözünü yumma", "Don’t look away"]], t: "Don’t Look Away", b: "", d: "A social responsibility campaign.", u: "213314069/GOEZUENUE-YUMMA", i: "max_808_webp/3236d3213314069.Y3JvcCw4MzEsNjUwLDk0LDA.jpg",
+  { s: "dont-look-away", tr: [["Gözünü yumma", "Don’t look away"]], t: "Don’t Look Away", b: "", k: "Social responsibility", d: "A social responsibility campaign.", u: "213314069/GOEZUENUE-YUMMA", i: "max_808_webp/3236d3213314069.Y3JvcCw4MzEsNjUwLDk0LDA.jpg",
     m: ["dce923213314069.6746d229cb125.jpg"] },
   { s: "blender-is-the-new-black", t: "Blender Is the New Black", b: "Johnnie Walker", d: "Cocktail posters for Johnnie Walker’s #WalkToBlack series.", local: "assets/walk-to-black/1-cover.jpg", u: "61021811/Johnnie-Walker-Blender-is-the-new-black", i: "max_808_webp/157ae161021811.Y3JvcCw4NjEsNjc0LDAsMTk.png",
     m: ["19046c61021811.5a60a87741ca4.jpg"] },
@@ -224,7 +224,7 @@ const PROJECTS = [
     d: "A preschooler’s vocabulary strongly shapes later creativity and social skills. With Adel, and together with Selçuk Şirin and his team, we set out to teach preschool children 1,500 words. The 1500Kelime.com platform is built on three parts: video content, activities built around the videos, and a module for sharing those activities. At the centre of the videos is Vızvız, a character inspired by Adel’s bee.",
     m: [{ local: "assets/1500-words/3-inner-page.jpg" }] },
   { s: "wwf", tr: [["Yılda 6 kilo balık yiyoruz, 660 gramı plastik", "We eat 6 kilos of fish a year; 660 grams of it is plastic"]], t: "WWF", b: "", local: "assets/wwf/cover.jpg",
-    d: "An awareness campaign for WWF on plastic in the oceans: we eat 6 kg of fish a year, and 660 grams of it is plastic.", u: "60881255/WWF", i: "808/e619cc60881255.Y3JvcCwxMDE2LDc5NSw3MTUsNzAw.jpg",
+    k: "Social responsibility", d: "A social responsibility campaign for WWF on plastic in the oceans: we eat 6 kg of fish a year, and 660 grams of it is plastic.", u: "60881255/WWF", i: "808/e619cc60881255.Y3JvcCwxMDE2LDc5NSw3MTUsNzAw.jpg",
     m: [{ local: "assets/wwf/1.jpg" }, { local: "assets/wwf/2.jpg" }] },
 ];
 const SHOW_TR = false; // small English glosses for Turkish copy in the images (data kept in each project's tr)
@@ -346,7 +346,7 @@ function home(scrollToAbout) {
   const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   PROJECTS.slice(FEATURED).forEach(p => {
     const a = el("a", "row"); a.href = "#/p/" + p.s;
-    a.append(el("span", "", p.t), el("span", "", p.b || ""));
+    a.append(el("span", "", p.t), el("span", "", p.b || p.k || "")); // k: kind of work, shown when there is no client name
     if (hover) {
       const src = p.local || abs(p.i, COVER);
       a.addEventListener("mouseenter", () => { peek.src = src; peek.classList.add("on"); });
