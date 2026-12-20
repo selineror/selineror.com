@@ -96,7 +96,7 @@
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 56px) clamp(14px, 2vw, 28px); max-width: 1320px; margin: 0 auto; }
   .tile { display: block; }
   .tile .frame { overflow: hidden; background: var(--line); border-radius: 4px; }
-  .tile .frame img { aspect-ratio: 808 / 632; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .tile .frame img, .tile .frame video { display: block; width: 100%; aspect-ratio: 808 / 632; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
   .tile:hover .frame img { transform: scale(1.03); }
   .tile span { display: block; margin-top: 12px; }
   .tile span + span { margin-top: 0; color: var(--muted); }
@@ -128,6 +128,7 @@
   .mods .video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .mods .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .mods .text { max-width: 36em; margin: 0 auto; padding: clamp(16px, 3vw, 40px) 0; }
+  .mods .sec { max-width: 36em; margin: 0 auto; padding: clamp(48px, 8vw, 120px) 0 clamp(8px, 1.5vw, 20px); text-align: center; } .mods .sec:first-child { padding-top: 0; } .mods .sec h2 { font: inherit; font-size: clamp(26px, 3.4vw, 44px); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 .4em; } .mods .sec p { margin: 0; color: var(--muted); }
   .mods .credits { color: var(--muted); font-size: 15px; }
   .p-foot { margin: clamp(80px, 12vw, 160px) 0 clamp(72px, 10vw, 140px); }
   .p-foot small { display: block; font-size: 17px; color: var(--muted); margin-bottom: 10px; }
@@ -161,6 +162,8 @@ const BE = "https://www.behance.net/gallery/";
 const c = (id, r = 16 / 9) => ({ v: `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%23191919`, r });
 const v = (id, r = 16 / 9) => ({ v: `https://player.vimeo.com/video/${id}`, r });
 const y = (id, r = 16 / 9) => ({ v: `https://www.youtube.com/embed/${id}`, r });
+// Section heading inside a case study: campaign name plus one line about it.
+const h = (name, text) => ({ h: name, t: text });
 const t = (text, credits) => ({ t: text, credits });
 
 // Order here is the order on the site.
@@ -192,26 +195,25 @@ const PROJECTS = [
     d: "Brand identity for Golden Phi, an aesthetic clinic named after the golden ratio, built around a mark drawn from the letter g.",
     g: [["assets/golden-phi/5-home.jpg"], ["assets/golden-phi/1-card.jpg", "", "lap-r"], ["assets/golden-phi/7-tote-bag.jpg", "", "lap-up"]],
     m: [{ local: "assets/golden-phi/6-brand-board.jpg", w: 725 }, t("Agency: WOAWWORKS", true)] },
-  { s: "black-friday", hi: "assets/black-friday/star.mp4", hr: 1200 / 874, nocrop: true, f: [], tr: [["Efsane Kasım", "Legendary November"], ["Efsane Cuma", "Legendary Friday"], ["Büyük gün", "The big day"], ["Şimdi al, şubatta öde", "Buy now, pay in February"], ["Listeni paylaş, sen de kazan", "Share your list and win"], ["Sana özel kuponlar", "Coupons just for you"], ["Akıllı alışveriş platformu", "The smart shopping platform"]], d: "Hepsiburada’s Black Friday campaign, the biggest sale of the year: campaign identity, TV spots and digital assets.", t: "Black Friday", b: "Hepsiburada", u: "158700731/HEPSBURADA-EFSANE-KASIM-2022", i: "max_808/3a00f6158700731.Y3JvcCwxMTczLDkxNywxMTMsOTg.gif",
+  { s: "hepsiburada", t: "Campaigns", b: "Hepsiburada", nocrop: true, f: [],
+    d: "Four years leading art and production at Hepsiburada, one of Turkey’s largest e-commerce platforms: a team of art directors, designers, motion designers and production specialists, and one visual language across brand campaigns, TV, digital and social.",
+    g: [["assets/covers/winter-fashion-23.jpg"], [COVER + "max_808_webp/a3bc56192452521.Y3JvcCw5MjUsNzI0LDE4MSww.png"], [MOD + "5d9359155822717.635ba7e30a7dd.gif"]],
+    m: [
+      h("Hepsiburada Premium", "Launch campaign for Hepsiburada Premium, the retailer’s membership programme: TV spots, key visuals and digital."), { loop: "assets/premium/intro.mp4", r: 1200 / 966 }, "5a1e31177294589.64d3a93f69767.png", c("BQneHbr2QTE"), c("LA-9imcB4XV"), c("MVy2-4yRrJk"), c("S2-2MPJ_-Ag"), "0c3de0177294589.64d3aed039a00.png", "947b81177294589.64d3aed03ab90.png", "f68744177294589.64d3aed03cfd4.png", "41c85b177294589.64d3aed03debc.png", "4224e3177294589.64d3aed03bdfa.png", "abfde8177294589.64d3aed03ef16.png", c("Nq_PcqyNgVg"), "c0fc1e177294589.64faf9c563787.png",
+      h("Basketball Sponsorship Launch", "Launch film for Hepsiburada’s official basketball sponsorship."), c("KeGBiLBdM5y", 600 / 356), "30ecd3192452521.65dc68b27dc9a.png", "e86a07192452521.65dc68b27ca81.png",
+      h("Summer ’23", "Hepsiburada’s summer 2023 campaign: key visuals and social video."), "4ff4b2177634249.64da2e11f2f0e.png", c("CPE-7MLww7h", 600 / 1066), { mp4: "assets/summer-23-film.mp4", r: 9 / 16 },
+      h("Love Is Here", "Hepsiburada’s Valentine’s Day 2022 campaign: a month-long celebration of every kind of love, starting with self-love, built on one shared template for 360° communication."), { local: "assets/love-is-here/1-logo.jpg" }, { local: "assets/love-is-here/3-brief.jpg" }, { local: "assets/love-is-here/2-key-visual.jpg" }, "c1c964146967431.63b3140466219.jpg", "b990fc146967431.63b30b6243f6d.jpg", "0adc6e146967431.63b30b7fd6f87.jpg", "443765146967431.63b30bcc0f7c7.jpg", "ac1259146967431.63b30be9bbcae.jpg", "1e455d146967431.63b30c26569d5.jpg", "7bbf32146967431.63b30cf6ad714.jpg", "8f4200146967431.63b30d1bc017d.jpg", "9eac6a146967431.63b30e0f40151.jpg",
+      t("Creative Director: Akın Kalan · Head of Art: Selin Eror · Head of Copy: Ahmet Faruk Kaval · Head of Motion: Bulut Şengün · Art Directors: Tara Soysal, Yağız Hıllazlı · Copywriter: Ezgi Filiz Tozkoparan", true),
+      h("Winter Fashion ’23", "Hepsiburada’s winter 2023 fashion campaign: photoshoot, film and digital."), "777400160838271.63bbd39c9881b.png", c("5W-K6oPtKq5", 390 / 636), "ccb648160838271.63bbd39c991b1.png",
+      h("#DenimBurada", "A denim campaign for Hepsiburada: key visuals, animation and film."), "f23830155822717.635ba7e30b8f4.png", "c68a6f155822717.635ba7e30c898.png", "5d9359155822717.635ba7e30a7dd.gif", "a068f0155822717.635ba7e308eed.png", c("-Y-a4x4Pbro")] },
+  { s: "black-friday", local: "assets/black-friday/star.mp4", tr: [["Efsane Kasım", "Legendary November"], ["Efsane Cuma", "Legendary Friday"], ["Büyük gün", "The big day"], ["Şimdi al, şubatta öde", "Buy now, pay in February"], ["Listeni paylaş, sen de kazan", "Share your list and win"], ["Sana özel kuponlar", "Coupons just for you"], ["Akıllı alışveriş platformu", "The smart shopping platform"]], d: "Hepsiburada’s Black Friday campaign, the biggest sale of the year: campaign identity, TV spots and digital assets.", t: "Black Friday", b: "Hepsiburada", u: "158700731/HEPSBURADA-EFSANE-KASIM-2022", i: "max_808/3a00f6158700731.Y3JvcCwxMTczLDkxNywxMTMsOTg.gif",
     m: ["2f1aa9158700731.6390732d8eee6.jpg", c("RYw7cg956nj"), c("SkIRgejKJKo"), c("4-rwczoWkGH"), c("GucDJHq_Xgw"), c("79XivN-cyu2"), c("LtBIp9En4Gj"), c("PM63r5eeVkG"), "67d938158700731.6390732d94d87.jpg", c("NT43ayrRwVt"), "6a153c158700731.6390732d93b9a.jpg", c("HoKcjwPQZju"), { loop: "assets/black-friday/star.mp4", r: 1200 / 874 }, "95f842158700731.6390732d9258c.jpg"] },
-  { s: "summer-22", lv: 4, t: "Summer ’22", b: "Hepsiburada", local: "assets/summer-22/01-lounger.jpg", nocrop: true,
+  { s: "summer-22", t: "Summer ’22", b: "Hepsiburada", local: "assets/summer-22/01-lounger.jpg", nocrop: true,
     d: "Hepsiburada’s summer 2022 fashion campaign: photoshoot, film and outdoor.",
     g: [["assets/summer-22/01-lounger.jpg"], ["assets/summer-22/film-s.mp4"], ["assets/summer-22/06-denim.jpg"]],
     m: [{ local: "assets/summer-22/01-lounger.jpg" }, { row: ["assets/summer-22/02-knit-1.jpg", "assets/summer-22/03-knit-2.jpg", "assets/summer-22/04-knit-3.jpg"] }, { row: ["assets/summer-22/05-pattern.jpg", "assets/summer-22/06-denim.jpg", "assets/summer-22/07-crochet.jpg"] }, { mp4: "assets/summer-22/film.mp4", r: 9 / 16 }, { row: ["assets/summer-22/08-hat.jpg", "assets/summer-22/09-floral.jpg", "assets/summer-22/10-green.jpg", "assets/summer-22/15-rock.jpg"] }, { row: ["assets/summer-22/11-billboard-1.jpg", "assets/summer-22/12-billboard-2.jpg"] }, { row: ["assets/summer-22/13-poster-1.jpg", "assets/summer-22/14-poster-2.jpg"] }] },
-  { s: "basketball-sponsorship-launch", t: "Basketball Official Sponsorship Launch", b: "Hepsiburada", f: [], hv: c("KeGBiLBdM5y", 600 / 356),
-    d: "Launch film for Hepsiburada’s official basketball sponsorship.", u: "192452521/HEPSBURADA-BASKETBOL-RESM-SPONSORLUK-LANSMAN", i: "max_808_webp/a3bc56192452521.Y3JvcCw5MjUsNzI0LDE4MSww.png",
-    m: [c("KeGBiLBdM5y", 600 / 356), "30ecd3192452521.65dc68b27dc9a.png", "e86a07192452521.65dc68b27ca81.png"] },
-  { s: "hepsiburada-premium", d: "Launch campaign for Hepsiburada Premium, the retailer’s membership programme: TV spots, key visuals and digital.", g: [["assets/premium/1-key-visual.jpg"], ["assets/premium/2-billboard.jpg"], ["assets/premium/3-app-icon.jpg"]], local: "assets/premium/1-key-visual.jpg", nocrop: true, f: [MOD + "41c85b177294589.64d3aed03debc.png", MOD + "4224e3177294589.64d3aed03bdfa.png"], tr: [["Avantajların katlansın", "Multiply your perks"], ["Hediye BluTV üyeliği", "Free BluTV membership"], ["Kargo bedava", "Free shipping"], ["%3 Hepsipay Papel kazan", "Earn 3% Hepsipay Papel"], ["Premium avantajıyla BluTV’de izle", "Watch on BluTV with Premium"]], t: "Hepsiburada Premium Campaign", b: "", u: "177294589/Hepsiburada-Premium", i: "max_808_webp/bd895c177294589.Y3JvcCwzNTM5LDI3NjgsMjcxLDQxMQ.png",
-    m: [{ loop: "assets/premium/intro.mp4", r: 1200 / 966 }, "5a1e31177294589.64d3a93f69767.png", c("BQneHbr2QTE"), c("LA-9imcB4XV"), c("MVy2-4yRrJk"), c("S2-2MPJ_-Ag"), "0c3de0177294589.64d3aed039a00.png", "947b81177294589.64d3aed03ab90.png", "f68744177294589.64d3aed03cfd4.png", "41c85b177294589.64d3aed03debc.png", "4224e3177294589.64d3aed03bdfa.png", "abfde8177294589.64d3aed03ef16.png", c("Nq_PcqyNgVg"), "c0fc1e177294589.64faf9c563787.png"] },
-  { s: "summer-23", tr: [["Yaz", "Summer"], ["Her anı bambaşka bi’ tarz", "A different style for every moment"], ["Burada yaz bambaşka", "Summer is different here"]], d: "Hepsiburada’s summer 2023 campaign: key visuals and social video.", g: [["C"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 10%"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 50%"], ["4ff4b2177634249.64da2e11f2f0e.png", "50% 90%"]], t: "Summer ’23", b: "Hepsiburada", u: "177634249/Hepsiburada-Summer23", i: "max_808_webp/60d4ee177634249.Y3JvcCwxMjAwLDkzOCwwLDg1OA.png",
-    m: ["4ff4b2177634249.64da2e11f2f0e.png", c("CPE-7MLww7h", 600 / 1066), { mp4: "assets/summer-23-film.mp4", r: 9 / 16 }] },
   { s: "aware-collection-launch", tr: [["%100 geri dönüştürülmüş", "100% recycled"]], d: "360° launch campaign for Paşabahçe’s Aware Collection, a glassware line made from recycled glass: animation, digital and in-store materials.", g: [["C"], ["7fab3c104702035.5f690032b4543.jpg", "50% 12%"], ["7fab3c104702035.5f690032b4543.jpg", "50% 55%"], ["7fab3c104702035.5f690032b4543.jpg", "50% 92%"]], t: "Aware Collection Product Launch", b: "Paşabahçe", u: "104702035/Pasabahce-Aware-Collection-Product-Launch", i: "max_808_webp/f47c63104702035.Y3JvcCwxMjU4LDk4NCwzMzAsMTMwNQ.jpg",
     m: ["7fab3c104702035.5f690032b4543.jpg", c("IMW5CT-NaFP")] },
-  { s: "love-is-here", tr: [["Aşk burada", "Love is here"], ["Milyonlarca hediye burada", "Millions of gifts are here"], ["Sevgililer Günü hediyeleri", "Valentine’s Day gifts"]], t: "Love is Here", b: "Hepsiburada", u: "146967431/Hepsiburada-Valentines-Day-2022", local: "assets/love-is-here/1-logo.jpg", nocrop: true, f: [MOD + "b990fc146967431.63b30b6243f6d.jpg", MOD + "443765146967431.63b30bcc0f7c7.jpg"],
-    d: "Hepsiburada’s Valentine’s Day 2022 campaign: a month-long celebration of every kind of love, starting with self-love, built on one shared template for 360° communication.",
-    g: [["assets/love-is-here/2-key-visual.jpg"], ["assets/love-is-here/1-logo.jpg"], ["assets/love-is-here/3-brief.jpg"]],
-    m: [{ local: "assets/love-is-here/1-logo.jpg" }, { local: "assets/love-is-here/3-brief.jpg" }, { local: "assets/love-is-here/2-key-visual.jpg" }, "c1c964146967431.63b3140466219.jpg", "b990fc146967431.63b30b6243f6d.jpg", "0adc6e146967431.63b30b7fd6f87.jpg", "443765146967431.63b30bcc0f7c7.jpg", "ac1259146967431.63b30be9bbcae.jpg", "1e455d146967431.63b30c26569d5.jpg", "7bbf32146967431.63b30cf6ad714.jpg", "8f4200146967431.63b30d1bc017d.jpg", "9eac6a146967431.63b30e0f40151.jpg",
-      t("Creative Director: Akın Kalan · Head of Art: Selin Eror · Head of Copy: Ahmet Faruk Kaval · Head of Motion: Bulut Şengün · Art Directors: Tara Soysal, Yağız Hıllazlı · Copywriter: Ezgi Filiz Tozkoparan", true)] },
   // Drafts added from the user's presentation files; titles and descriptions to be confirmed.
   { s: "sile-park", t: "Logo and Identity", b: "Şile Park", local: "assets/silepark/4-cards.jpg", nocrop: true,
     d: "Logo and identity for Şile Park, a wellness resort near Istanbul: three balanced stones for body, mind and soul.",
@@ -223,11 +225,6 @@ const PROJECTS = [
       t("Creative Director: Duygu Burunsuz · Copywriters: Ezgi Filiz Tozkoparan, Ömer Harmankaya · Head of Art: Selin Eror · Art Directors: Kübra Altıntaş, Arda Bogosyan", true)] },
   { s: "dont-look-away", tr: [["Gözünü yumma", "Don’t look away"]], t: "Don’t Look Away", b: "", u: "213314069/GOEZUENUE-YUMMA", i: "max_808_webp/3236d3213314069.Y3JvcCw4MzEsNjUwLDk0LDA.jpg",
     m: ["dce923213314069.6746d229cb125.jpg"] },
-  { s: "winter-fashion-23", tr: [["Kış modası burada ’23", "Winter fashion is here ’23"]], t: "Winter Fashion ’23", b: "Hepsiburada", local: "assets/covers/winter-fashion-23.jpg",
-    d: "Hepsiburada’s winter 2023 fashion campaign: photoshoot, film and digital.", u: "160838271/Hepsiburada-Ks-Modas-23", i: "max_808_webp/c789f3160838271.Y3JvcCw4MDgsNjMyLDAsMA.png",
-    m: ["777400160838271.63bbd39c9881b.png", c("5W-K6oPtKq5", 390 / 636), "ccb648160838271.63bbd39c991b1.png"] },
-  { s: "denimburada", tr: [["#Denimburada", "#DenimIsHere"]], t: "#DenimBurada", b: "Hepsiburada", d: "A denim campaign for Hepsiburada: key visuals, animation and film.", local: MOD + "5d9359155822717.635ba7e30a7dd.gif", u: "155822717/DenimBurada-Hepsiburada", i: "max_808_webp/71c498155822717.Y3JvcCw1NTksNDM3LDQyMCwyNTUz.png",
-    m: ["f23830155822717.635ba7e30b8f4.png", "c68a6f155822717.635ba7e30c898.png", "5d9359155822717.635ba7e30a7dd.gif", "a068f0155822717.635ba7e308eed.png", c("-Y-a4x4Pbro")] },
   { s: "recycled-aware-collection", tr: [["Çevreye karşı sorumluluklarımızın farkındayız", "We are aware of our responsibilities to the environment"]], t: "100% Recycled Aware Collection", b: "Paşabahçe", d: "Film for Paşabahçe’s Aware collection, glassware made from 100% recycled glass.", u: "104325417/PASABAHCE-100-RECYCLED-AWARE-COLLECTION", i: "max_808_webp/6cd49d104325417.Y3JvcCw1MTEsNDAwLDE4MSwxMTM.jpg",
     m: [y("cgGXtfe93LI")] },
   { s: "blender-is-the-new-black", t: "Blender Is the New Black", b: "Johnnie Walker", d: "Cocktail posters for Johnnie Walker’s #WalkToBlack series.", local: "assets/walk-to-black/1-cover.jpg", u: "61021811/Johnnie-Walker-Blender-is-the-new-black", i: "max_808_webp/157ae161021811.Y3JvcCw4NjEsNjc0LDAsMTk.png",
@@ -245,7 +242,7 @@ const PROJECTS = [
     m: ["c7432425198235.56342b7b85980.jpg", "d2fd1f25198235.56342baf3e139.jpg", "1dda2d25198235.56342b7e00f02.jpg", "df6cd725198235.56342bb1b72a7.jpg", "a8656725198235.56342b61e63e3.jpg", "a9135825198235.56342b7e41158.png", "bb5c7825198235.56342bafb5c76.jpg"] },
 ];
 const SHOW_TR = false; // small English glosses for Turkish copy in the images (data kept in each project's tr)
-const FEATURED = 7; // how many projects are shown large on the home page; the rest become a text list
+const FEATURED = 6; // how many projects are shown large on the home page; the rest become a text list
 
 const abs = (x, base) => /^https?:/.test(x) ? x : base + x;
 const app = document.getElementById("app");
@@ -361,8 +358,9 @@ function home(scrollToAbout) {
   const grid = el("div", "grid");
   PROJECTS.slice(FEATURED).forEach(p => {
     const a = el("a", "tile"); a.href = "#/p/" + p.s;
-    const frame = el("div", "frame"); const img = el("img");
-    img.src = p.local || abs(p.i, COVER); img.alt = oneLine(p); img.loading = "lazy"; frame.append(img);
+    const frame = el("div", "frame"); const src = p.local || abs(p.i, COVER);
+    const img = /\.mp4$/.test(src) ? loopVideo(src, oneLine(p)) : el("img"); // a cover can be a silent loop
+    if (img.tagName === "IMG") { img.src = src; img.alt = oneLine(p); img.loading = "lazy"; } frame.append(img);
     if (p.pos) img.style.objectPosition = p.pos; // which edge survives the tile crop
     if (p.contain) { img.style.objectFit = "contain"; frame.style.background = p.contain; } // wide cover: show it whole, never cropped
     a.append(frame, el("span", "", p.t)); if (p.b) a.append(el("span", "", p.b));
@@ -385,7 +383,9 @@ function home(scrollToAbout) {
   if (scrollToAbout) end.scrollIntoView(); else window.scrollTo(0, 0);
 }
 
+const MERGED = ["hepsiburada-premium", "basketball-sponsorship-launch", "summer-23", "love-is-here", "winter-fashion-23", "denimburada"];
 function project(slug) {
+  if (MERGED.includes(slug)) slug = "hepsiburada"; // old links to campaigns now inside the case study
   const idx = PROJECTS.findIndex(p => p.s === slug);
   if (idx < 0) return home();
   const p = PROJECTS[idx], next = PROJECTS[(idx + 1) % PROJECTS.length];
@@ -424,6 +424,8 @@ function project(slug) {
       const f = el("iframe"); f.src = m.v; f.title = oneLine(p) + " — video"; f.loading = "lazy";
       f.allow = "fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true;
       box.append(f); mods.append(box);
+    } else if (m.h) {
+      const sec = el("div", "sec"); sec.append(el("h2", "", m.h), el("p", "", m.t)); mods.append(sec);
     } else if (m.t) {
       mods.append(el("p", "text" + (m.credits ? " credits" : ""), m.t));
     }
