@@ -93,15 +93,14 @@
   .block.film .tile-c img { height: auto; }
 
   .more { border-top: 1px solid var(--line); padding-top: clamp(56px, 8vw, 100px); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 4vw, 56px) clamp(14px, 2vw, 28px); max-width: 1320px; margin: 0 auto; }
-  .tile { display: block; }
-  .tile .frame { overflow: hidden; background: var(--line); border-radius: 4px; }
-  .tile .frame img, .tile .frame video { display: block; width: 100%; aspect-ratio: 808 / 632; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .tile:hover .frame img { transform: scale(1.03); }
-  .tile span { display: block; margin-top: 12px; }
-  .tile span + span { margin-top: 0; color: var(--muted); }
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .more > .label { max-width: 980px; margin: 0 auto 20px; text-align: left; }
+  .list { max-width: 980px; margin: 0 auto; border-top: 1px solid var(--line); }
+  .row { text-align: left; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: clamp(14px, 1.6vw, 22px) 0; border-bottom: 1px solid var(--line); font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.02em; line-height: 1.15; transition: opacity .25s, padding .35s cubic-bezier(.2,.7,.2,1); }
+  .row span + span { color: var(--muted); font-size: 17px; letter-spacing: 0; text-align: right; flex: none; }
+  @media (hover: hover) { .list:hover .row { opacity: .35; } .list .row:hover { opacity: 1; padding-left: 12px; } }
+  .peek { position: fixed; left: 0; top: 0; z-index: 5; width: min(340px, 30vw); aspect-ratio: 808 / 632; object-fit: cover; border-radius: 4px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .peek.on { opacity: 1; }
+  @media (max-width: 520px) { .row span + span { font-size: 15px; } }
 
   .end { margin-top: clamp(96px, 15vw, 220px); padding-bottom: clamp(72px, 10vw, 140px); }
   .end p { font-size: var(--mid); line-height: 1.1; max-width: 20em; margin: 0 auto; }
@@ -136,7 +135,7 @@
   .p-foot a.next:hover { color: var(--muted); }
   .p-foot .links { margin-top: 40px; }
 
-  @media (prefers-reduced-motion: reduce) { .tile .frame img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .row, .peek { transition: none; } }
 </style>
 </head>
 <body>
@@ -342,18 +341,26 @@ function home(scrollToAbout) {
 
   const more = el("section", "more");
   more.append(el("p", "label", "More projects"));
-  const grid = el("div", "grid");
+  // A quiet list instead of a wall of covers; the cover appears beside the cursor on hover (mouse only).
+  const list = el("div", "list"), peek = el("img", "peek"); peek.alt = "";
+  const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   PROJECTS.slice(FEATURED).forEach(p => {
-    const a = el("a", "tile"); a.href = "#/p/" + p.s;
-    const frame = el("div", "frame"); const src = p.local || abs(p.i, COVER);
-    const img = /\.mp4$/.test(src) ? loopVideo(src, oneLine(p)) : el("img"); // a cover can be a silent loop
-    if (img.tagName === "IMG") { img.src = src; img.alt = oneLine(p); img.loading = "lazy"; } frame.append(img);
-    if (p.pos) img.style.objectPosition = p.pos; // which edge survives the tile crop
-    if (p.contain) { img.style.objectFit = "contain"; frame.style.background = p.contain; } // wide cover: show it whole, never cropped
-    a.append(frame, el("span", "", p.t)); if (p.b) a.append(el("span", "", p.b));
-    grid.append(a);
+    const a = el("a", "row"); a.href = "#/p/" + p.s;
+    a.append(el("span", "", p.t), el("span", "", p.b || ""));
+    if (hover) {
+      const src = p.local || abs(p.i, COVER);
+      a.addEventListener("mouseenter", () => { peek.src = src; peek.classList.add("on"); });
+      a.addEventListener("mouseleave", () => peek.classList.remove("on"));
+      a.addEventListener("mousemove", e => { // keep the picture inside the window
+        const w = peek.offsetWidth, h = peek.offsetHeight || w * .78;
+        const x = e.clientX + 28 + w > innerWidth ? e.clientX - 28 - w : e.clientX + 28;
+        const y = Math.max(12, Math.min(innerHeight - h - 12, e.clientY - h / 2));
+        peek.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    }
+    list.append(a);
   });
-  more.append(grid);
+  more.append(list); if (hover) more.append(peek);
 
   const end = el("section", "end"); end.id = "about";
   end.append(el("p", "label", "About"));
